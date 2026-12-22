@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Choose Your Explorer | LinguaQuest</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+
+<body class="avatar-select-body">
+
+
+    <!-- ==========================================
+         TOP BAR
+    =========================================== -->
+
+    <header class="avatar-select-topbar">
+
+        <div class="avatar-select-brand">
+
+            <span>🌍</span>
+
+            <div>
+                <strong>LINGUAQUEST</strong>
+                <small>Learn. Speak. Explore.</small>
+            </div>
+
+        </div>
+
+
+        <div class="avatar-select-passport">
+
+            <span>🛂</span>
+
+            <div>
+                <small>PASSPORT ID</small>
+                <strong>{{ passport_id }}</strong>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         MAIN AVATAR PAGE
+    =========================================== -->
+
+    <main class="avatar-select-main">
+
+
+        <!-- PROGRESS -->
+
+        <div class="avatar-select-progress">
+
+            <div class="avatar-step done">
+                <span>✓</span>
+                <small>Account</small>
+            </div>
+
+            <div class="avatar-step-line done-line"></div>
+
+            <div class="avatar-step current">
+                <span>2</span>
+                <small>Avatar</small>
+            </div>
+
+            <div class="avatar-step-line"></div>
+
+            <div class="avatar-step locked">
+                <span>🔒</span>
+                <small>Journey</small>
+            </div>
+
+            <div class="avatar-step-line"></div>
+
+            <div class="avatar-step locked">
+                <span>🔒</span>
+                <small>Destination</small>
+            </div>
+
+        </div>
+
+
+
+        <!-- HEADING -->
+
+        <section class="avatar-select-heading">
+
+            <p class="avatar-select-kicker">
+                ✦ EXPLORER SELECTION
+            </p>
+
+
+            <h1>
+                Choose your explorer,
+                <span>{{ name }}</span>
+            </h1>
+
+
+            <p>
+                This explorer will represent you across every
+                country, mission, conversation, challenge,
+                battle and passport adventure.
+            </p>
+
+
+            <div class="avatar-select-note">
+
+                ⚖ Nova and Atlas have equal abilities.
+                Choose the explorer whose personality
+                and style you like.
+
+            </div>
+
+        </section>
+
+
+
+        {% if message %}
+
+        <div class="error-message">
+            {{ message }}
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- ==========================================
+             AVATAR FORM
+        =========================================== -->
+
+        <form
+            method="POST"
+            id="avatar-form"
+        >
+
+            <input
+                type="hidden"
+                name="selected_avatar"
+                id="selected-avatar"
+            >
+
+
+
+            <!-- CHARACTER STAGE -->
+
+            <section class="avatar-character-stage">
+
+
+                <!-- NOVA -->
+
+                <button
+                    type="button"
+                    class="avatar-character-option"
+                    id="nova-option"
+                    data-avatar="nova"
+                    data-name="Nova"
+                >
+
+                    <div
+                        class="avatar-spotlight nova-spotlight"
+                    ></div>
+
+
+                    <div class="avatar-image-stage">
+
+                        <img
+                            src="{{ url_for('static', filename='images/avatars/nova.png') }}"
+                            alt="Nova - The Trailblazer"
+                            class="avatar-character-image"
+                            draggable="false"
+                        >
+
+                    </div>
+
+
+                    <div class="avatar-name-panel">
+
+                        <small>
+                            THE TRAILBLAZER
+                        </small>
+
+                        <h2>
+                            Nova
+                        </h2>
+
+                        <p>
+                            Curious • Bold • Social
+                        </p>
+
+                        <blockquote>
+                            “New place. New language.
+                            Let’s go.”
+                        </blockquote>
+
+                    </div>
+
+
+                    <div class="avatar-selected-tag">
+                        ✓ SELECTED
+                    </div>
+
+                </button>
+
+
+
+                <!-- CENTER -->
+
+                <div class="avatar-versus">
+
+                    <span>✦</span>
+
+                    <small>
+                        CHOOSE
+                    </small>
+
+                </div>
+
+
+
+                <!-- ATLAS -->
+
+                <button
+                    type="button"
+                    class="avatar-character-option"
+                    id="atlas-option"
+                    data-avatar="atlas"
+                    data-name="Atlas"
+                >
+
+                    <div
+                        class="avatar-spotlight atlas-spotlight"
+                    ></div>
+
+
+                    <div class="avatar-image-stage">
+
+                        <img
+                            src="{{ url_for('static', filename='images/avatars/atlas.png') }}"
+                            alt="Atlas - The Pathfinder"
+                            class="avatar-character-image"
+                            draggable="false"
+                        >
+
+                    </div>
+
+
+                    <div class="avatar-name-panel">
+
+                        <small>
+                            THE PATHFINDER
+                        </small>
+
+                        <h2>
+                            Atlas
+                        </h2>
+
+                        <p>
+                            Calm • Clever • Adventurous
+                        </p>
+
+                        <blockquote>
+                            “There’s always another
+                            path to discover.”
+                        </blockquote>
+
+                    </div>
+
+
+                    <div class="avatar-selected-tag">
+                        ✓ SELECTED
+                    </div>
+
+                </button>
+
+
+            </section>
+
+
+
+            <!-- CURRENT SELECTION -->
+
+            <div class="avatar-choice-status">
+
+                <span>
+                    🧭
+                </span>
+
+                <div>
+
+                    <small>
+                        YOUR EXPLORER
+                    </small>
+
+                    <strong id="avatar-choice-name">
+                        Select Nova or Atlas to continue
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CONFIRM BUTTON -->
+
+            <button
+                type="submit"
+                id="avatar-confirm-button"
+                class="avatar-confirm-button avatar-confirm-locked"
+                disabled
+            >
+
+                <span id="avatar-confirm-text">
+                    CHOOSE YOUR EXPLORER
+                </span>
+
+                <span id="avatar-confirm-icon">
+                    🔒
+                </span>
+
+            </button>
+
+
+        </form>
+
+
+
+        <p class="avatar-unlock-note">
+
+            🎒 New outfits, accessories and travel gear
+            will unlock as your LinguaQuest adventure continues.
+
+        </p>
+
+
+    </main>
+
+
+
+    <!-- ==================================================
+         MOUNTAIN JOURNEY CUTSCENE
+    =================================================== -->
+
+    <div
+        id="avatar-confirm-overlay"
+        class="avatar-confirm-overlay"
+    >
+
+
+        <!-- REAL MOUNTAIN BACKGROUND -->
+
+        <img
+            src="{{ url_for('static', filename='images/backgrounds/mountain_journey.png') }}"
+            class="mountain-cutscene-background"
+            id="mountain-cutscene-background"
+            alt=""
+            draggable="false"
+        >
+
+
+
+        <!-- CINEMATIC SHADE -->
+
+        <div class="mountain-cinematic-shade"></div>
+
+
+
+        <!-- BREEZE / SCENERY ELEMENTS -->
+
+        <div class="journey-scenery-elements">
+
+            <div class="journey-cloud cloud-one">
+                ☁
+            </div>
+
+            <div class="journey-cloud cloud-two">
+                ☁
+            </div>
+
+            <div class="journey-birds">
+                ︿ ︿
+            </div>
+
+        </div>
+
+
+
+        <!-- MAIN CUTSCENE -->
+
+        <div class="travel-cutscene">
+
+
+            <!-- SELECTED CHARACTER -->
+
+            <div class="travel-character-zone">
+
+                <div class="travel-ground-shadow"></div>
+
+                <img
+                    id="travel-character-image"
+                    class="travel-character-cutscene-image"
+                    src=""
+                    alt="Selected explorer"
+                    draggable="false"
+                >
+
+            </div>
+
+
+
+            <!-- PACKING BAG -->
+
+            <div class="travel-bag">
+
+                🎒
+
+                <div class="travel-bag-item item-one">
+                    🗺️
+                </div>
+
+                <div class="travel-bag-item item-two">
+                    🧭
+                </div>
+
+                <div class="travel-bag-item item-three">
+                    📖
+                </div>
+
+            </div>
+
+
+
+            <!-- CUTSCENE INFO -->
+
+            <div class="travel-cutscene-info">
+
+                <p class="travel-cutscene-label">
+                    ✦ LINGUAQUEST DEPARTURE
+                </p>
+
+
+                <h2 id="travel-cutscene-title">
+                    Explorer preparing...
+                </h2>
+
+
+                <p id="travel-cutscene-status">
+                    Packing travel gear...
+                </p>
+
+
+
+                <!-- LOADING BAR -->
+
+                <div class="travel-loading-track">
+
+                    <div
+                        id="travel-loading-bar"
+                        class="travel-loading-bar"
+                    ></div>
+
+                </div>
+
+
+
+                <!-- CHECKLIST -->
+
+                <div class="travel-checklist">
+
+                    <span id="travel-check-one">
+                        ○ Gear packed
+                    </span>
+
+                    <span id="travel-check-two">
+                        ○ Passport secured
+                    </span>
+
+                    <span id="travel-check-three">
+                        ○ Adventure ready
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+    =================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+
+                const avatarOptions =
+                    document.querySelectorAll(
+                        ".avatar-character-option"
+                    );
+
+
+                const selectedAvatarInput =
+                    document.getElementById(
+                        "selected-avatar"
+                    );
+
+
+                const avatarChoiceName =
+                    document.getElementById(
+                        "avatar-choice-name"
+                    );
+
+
+                const confirmButton =
+                    document.getElementById(
+                        "avatar-confirm-button"
+                    );
+
+
+                const confirmText =
+                    document.getElementById(
+                        "avatar-confirm-text"
+                    );
+
+
+                const confirmIcon =
+                    document.getElementById(
+                        "avatar-confirm-icon"
+                    );
+
+
+                const avatarForm =
+                    document.getElementById(
+                        "avatar-form"
+                    );
+
+
+                const overlay =
+                    document.getElementById(
+                        "avatar-confirm-overlay"
+                    );
+
+
+                const travelImage =
+                    document.getElementById(
+                        "travel-character-image"
+                    );
+
+
+                const travelTitle =
+                    document.getElementById(
+                        "travel-cutscene-title"
+                    );
+
+
+                const travelStatus =
+                    document.getElementById(
+                        "travel-cutscene-status"
+                    );
+
+
+                const loadingBar =
+                    document.getElementById(
+                        "travel-loading-bar"
+                    );
+
+
+                const checkOne =
+                    document.getElementById(
+                        "travel-check-one"
+                    );
+
+
+                const checkTwo =
+                    document.getElementById(
+                        "travel-check-two"
+                    );
+
+
+                const checkThree =
+                    document.getElementById(
+                        "travel-check-three"
+                    );
+
+
+                const travelCutscene =
+                    document.querySelector(
+                        ".travel-cutscene"
+                    );
+
+
+                let selectedAvatar = null;
+
+                let selectedAvatarName = null;
+
+
+
+                /* =========================================
+                   SELECT NOVA OR ATLAS
+                ========================================= */
+
+                avatarOptions.forEach(
+                    function (option) {
+
+
+                        option.addEventListener(
+                            "click",
+                            function () {
+
+
+                                avatarOptions.forEach(
+                                    function (otherOption) {
+
+                                        otherOption.classList.remove(
+                                            "avatar-option-selected"
+                                        );
+
+                                    }
+                                );
+
+
+                                option.classList.add(
+                                    "avatar-option-selected"
+                                );
+
+
+                                selectedAvatar =
+                                    option.dataset.avatar;
+
+
+                                selectedAvatarName =
+                                    option.dataset.name;
+
+
+                                selectedAvatarInput.value =
+                                    selectedAvatar;
+
+
+                                avatarChoiceName.textContent =
+                                    selectedAvatarName +
+                                    " selected ✓";
+
+
+                                confirmButton.disabled =
+                                    false;
+
+
+                                confirmButton.classList.remove(
+                                    "avatar-confirm-locked"
+                                );
+
+
+                                confirmButton.classList.add(
+                                    "avatar-confirm-ready"
+                                );
+
+
+                                confirmText.textContent =
+                                    "TRAVEL AS " +
+                                    selectedAvatarName.toUpperCase();
+
+
+                                confirmIcon.textContent =
+                                    "→";
+
+
+                            }
+                        );
+
+
+                    }
+                );
+
+
+
+                /* =========================================
+                   CONFIRM EXPLORER
+                ========================================= */
+
+                avatarForm.addEventListener(
+                    "submit",
+                    function (event) {
+
+
+                        event.preventDefault();
+
+
+                        if (!selectedAvatar) {
+
+                            return;
+
+                        }
+
+
+
+                        /* LOAD CORRECT CHARACTER */
+
+                        if (
+                            selectedAvatar === "nova"
+                        ) {
+
+                            travelImage.src =
+                                "{{ url_for('static', filename='images/avatars/nova.png') }}";
+
+                        }
+
+                        else {
+
+                            travelImage.src =
+                                "{{ url_for('static', filename='images/avatars/atlas.png') }}";
+
+                        }
+
+
+
+                        /* RESET CUTSCENE */
+
+                        travelImage.classList.remove(
+                            "travel-character-run"
+                        );
+
+
+                        travelCutscene.classList.remove(
+                            "journey-path-active"
+                        );
+
+
+                        travelTitle.textContent =
+                            selectedAvatarName +
+                            " is getting ready...";
+
+
+                        travelStatus.textContent =
+                            "Packing travel gear...";
+
+
+                        loadingBar.style.width =
+                            "8%";
+
+
+                        checkOne.textContent =
+                            "○ Gear packed";
+
+
+                        checkTwo.textContent =
+                            "○ Passport secured";
+
+
+                        checkThree.textContent =
+                            "○ Adventure ready";
+
+
+                        checkOne.classList.remove(
+                            "travel-check-done"
+                        );
+
+
+                        checkTwo.classList.remove(
+                            "travel-check-done"
+                        );
+
+
+                        checkThree.classList.remove(
+                            "travel-check-done"
+                        );
+
+
+
+                        /* SHOW CUTSCENE */
+
+                        overlay.classList.add(
+                            "show-avatar-confirm"
+                        );
+
+
+
+                        /* =================================
+                           STAGE 1 — PACK GEAR
+                        ================================= */
+
+                        setTimeout(
+                            function () {
+
+
+                                loadingBar.style.width =
+                                    "35%";
+
+
+                                checkOne.textContent =
+                                    "✓ Gear packed";
+
+
+                                checkOne.classList.add(
+                                    "travel-check-done"
+                                );
+
+
+                                travelStatus.textContent =
+                                    "Securing Polyglot Passport...";
+
+
+                            },
+                            700
+                        );
+
+
+
+                        /* =================================
+                           STAGE 2 — PASSPORT
+                        ================================= */
+
+                        setTimeout(
+                            function () {
+
+
+                                loadingBar.style.width =
+                                    "70%";
+
+
+                                checkTwo.textContent =
+                                    "✓ Passport secured";
+
+
+                                checkTwo.classList.add(
+                                    "travel-check-done"
+                                );
+
+
+                                travelStatus.textContent =
+                                    "Checking the route ahead...";
+
+
+                            },
+                            1400
+                        );
+
+
+
+                        /* =================================
+                           STAGE 3 — READY
+                        ================================= */
+
+                        setTimeout(
+                            function () {
+
+
+                                loadingBar.style.width =
+                                    "100%";
+
+
+                                checkThree.textContent =
+                                    "✓ Adventure ready";
+
+
+                                checkThree.classList.add(
+                                    "travel-check-done"
+                                );
+
+
+                                travelTitle.textContent =
+                                    selectedAvatarName +
+                                    " is ready!";
+
+
+                                travelStatus.textContent =
+                                    "The mountains are calling...";
+
+
+                                travelImage.classList.add(
+                                    "travel-character-run"
+                                );
+
+
+                                /* LIGHT UP JOURNEY PATH */
+
+                                travelCutscene.classList.add(
+                                    "journey-path-active"
+                                );
+
+
+                            },
+                            2200
+                        );
+
+
+
+                        /* =================================
+                           FINAL MESSAGE
+                        ================================= */
+
+                        setTimeout(
+                            function () {
+
+
+                                travelTitle.textContent =
+                                    "Your journey begins";
+
+
+                                travelStatus.textContent =
+                                    "Your first destination awaits.";
+
+
+                            },
+                            2900
+                        );
+
+
+
+                        /* =================================
+                           CONTINUE TO JOURNEY PAGE
+                        ================================= */
+
+                        setTimeout(
+                            function () {
+
+
+                                avatarForm.submit();
+
+
+                            },
+                            4000
+                        );
+
+
+                    }
+                );
+
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

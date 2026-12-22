@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Japan | LinguaQuest</title>
+
+
+    <style>
+
+        /* ==================================================
+           RESET
+        ================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 70% 20%,
+                    rgba(224, 116, 184, 0.18),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #08091a,
+                    #11142c,
+                    #18152e
+                );
+
+            overflow-x: hidden;
+        }
+
+
+        /* ==================================================
+           NAVBAR
+        ================================================== */
+
+        .navbar {
+
+            height: 74px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            background: rgba(7, 8, 24, 0.90);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(14px);
+        }
+
+
+        .logo {
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+
+        .logo span {
+
+            color: #ff8dce;
+        }
+
+
+        .passport {
+
+            font-size: 12px;
+
+            letter-spacing: 1.5px;
+
+            color: #bfc1d5;
+        }
+
+
+        /* ==================================================
+           PAGE
+        ================================================== */
+
+        .page {
+
+            width: 90%;
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 65px 0 80px;
+        }
+
+
+        /* ==================================================
+           DESTINATION TITLE
+        ================================================== */
+
+        .destination-label {
+
+            text-align: center;
+
+            color: #f3acd4;
+
+            font-size: 12px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 14px;
+        }
+
+
+        .country-title {
+
+            text-align: center;
+
+            font-size: 58px;
+
+            font-weight: 800;
+
+            letter-spacing: -2px;
+        }
+
+
+        .country-japanese {
+
+            text-align: center;
+
+            margin-top: 5px;
+
+            font-size: 24px;
+
+            font-weight: 400;
+
+            color: #ffb5dc;
+        }
+
+
+        .intro-text {
+
+            max-width: 650px;
+
+            margin: 18px auto 45px;
+
+            text-align: center;
+
+            color: #c8c8d6;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+        }
+
+
+        /* ==================================================
+           MAIN GRID
+        ================================================== */
+
+        .content-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(0, 1fr);
+
+            gap: 28px;
+
+            align-items: stretch;
+        }
+
+
+        /* ==================================================
+           VISA CARD
+        ================================================== */
+
+        .visa-card {
+
+            position: relative;
+
+            min-height: 390px;
+
+            padding: 38px;
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(34, 24, 56, 0.94),
+                    rgba(15, 15, 38, 0.96)
+                );
+
+            border:
+                1px solid rgba(255, 181, 220, 0.24);
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.28);
+        }
+
+
+        .visa-small {
+
+            color: #f5aed6;
+
+            letter-spacing: 3px;
+
+            font-size: 11px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .visa-card h2 {
+
+            font-size: 31px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .visa-subtitle {
+
+            color: #aaaac0;
+
+            font-size: 13px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .visa-information {
+
+            width: 58%;
+        }
+
+
+        .visa-row {
+
+            padding: 14px 0;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+
+        .visa-row span {
+
+            display: block;
+
+            color: #87889c;
+
+            font-size: 10px;
+
+            letter-spacing: 1.5px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 5px;
+        }
+
+
+        .visa-row strong {
+
+            font-size: 15px;
+
+            font-weight: 500;
+        }
+
+
+        /* ==================================================
+           VISA STAMP
+        ================================================== */
+
+        .stamp {
+
+            position: absolute;
+
+            right: 36px;
+
+            bottom: 58px;
+
+            width: 145px;
+
+            height: 145px;
+
+            border-radius: 50%;
+
+            border: 4px solid #f07ba8;
+
+            color: #f58ab5;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            transform: rotate(-9deg);
+
+            box-shadow:
+                inset 0 0 0 6px rgba(240, 123, 168, 0.08);
+
+            animation: stampEnter 0.8s ease;
+        }
+
+
+        .stamp::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 122px;
+
+            height: 122px;
+
+            border-radius: 50%;
+
+            border:
+                1px dashed rgba(245, 138, 181, 0.75);
+        }
+
+
+        .stamp strong {
+
+            font-size: 17px;
+
+            letter-spacing: 1px;
+
+            z-index: 2;
+        }
+
+
+        .stamp .jp {
+
+            font-size: 21px;
+
+            margin: 4px 0;
+
+            z-index: 2;
+        }
+
+
+        .stamp small {
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+
+            z-index: 2;
+        }
+
+
+        @keyframes stampEnter {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(1.7)
+                    rotate(-20deg);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1)
+                    rotate(-9deg);
+            }
+        }
+
+
+        /* ==================================================
+           COURSE CARD
+        ================================================== */
+
+        .course-card {
+
+            min-height: 390px;
+
+            padding: 40px;
+
+            border-radius: 28px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(32, 25, 58, 0.88),
+                    rgba(17, 16, 40, 0.95)
+                );
+
+            border:
+                1px solid rgba(255, 255, 255, 0.10);
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .course-small {
+
+            color: #f1a9d3;
+
+            letter-spacing: 3px;
+
+            font-size: 11px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .course-card h2 {
+
+            font-size: 34px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .course-description {
+
+            color: #bfc0cf;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* ==================================================
+           COURSE DETAILS
+        ================================================== */
+
+        .course-details {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .detail {
+
+            padding: 14px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255, 255, 255, 0.045);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.07);
+
+            color: #d8d8e4;
+
+            font-size: 12px;
+        }
+
+
+        .detail-icon {
+
+            margin-right: 6px;
+        }
+
+
+        /* ==================================================
+           START BUTTON
+        ================================================== */
+
+        .start-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 100%;
+
+            padding: 16px 20px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.7px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ef70b6,
+                    #b56cff
+                );
+
+            box-shadow:
+                0 12px 35px rgba(215, 91, 190, 0.28);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .start-button:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 16px 45px rgba(215, 91, 190, 0.45);
+        }
+
+
+        /* ==================================================
+           BOTTOM MESSAGE
+        ================================================== */
+
+        .bottom-message {
+
+            text-align: center;
+
+            margin-top: 45px;
+
+            color: #999aad;
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+        }
+
+
+        .bottom-message span {
+
+            color: #f29dce;
+        }
+
+
+        /* ==================================================
+           MOBILE
+        ================================================== */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+
+                padding: 0 4%;
+            }
+
+
+            .passport {
+
+                display: none;
+            }
+
+
+            .page {
+
+                padding-top: 40px;
+            }
+
+
+            .country-title {
+
+                font-size: 43px;
+            }
+
+
+            .content-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .visa-card,
+            .course-card {
+
+                min-height: auto;
+            }
+
+
+            .visa-information {
+
+                width: 100%;
+            }
+
+
+            .stamp {
+
+                position: relative;
+
+                right: auto;
+
+                bottom: auto;
+
+                margin:
+                    35px auto
+                    5px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         NAVBAR
+    =================================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            Lingua<span>Quest</span>
+
+        </div>
+
+
+        <div class="passport">
+
+            POLYGLOT PASSPORT
+            •
+            {{ passport_id }}
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ==================================================
+         PAGE CONTENT
+    =================================================== -->
+
+    <main class="page">
+
+
+        <!-- DESTINATION -->
+
+        <div class="destination-label">
+
+            Destination Selected
+
+        </div>
+
+
+        <h1 class="country-title">
+
+            Japan 🇯🇵
+
+        </h1>
+
+
+        <div class="country-japanese">
+
+            日本
+
+        </div>
+
+
+        <p class="intro-text">
+
+            Your destination is confirmed.
+            You're about to begin your first
+            beginner Japanese language course.
+            Learn useful words and phrases,
+            practise what you learn,
+            and progress through each language level.
+
+        </p>
+
+
+
+        <!-- ==================================================
+             CARDS
+        =================================================== -->
+
+        <section class="content-grid">
+
+
+            <!-- ==============================================
+                 ENTRY VISA
+            =============================================== -->
+
+            <div class="visa-card">
+
+
+                <div class="visa-small">
+
+                    LINGUAQUEST • ENTRY VISA
+
+                </div>
+
+
+                <h2>
+
+                    Welcome to Japan
+
+                </h2>
+
+
+                <p class="visa-subtitle">
+
+                    Your Japanese learning journey
+                    begins here.
+
+                </p>
+
+
+
+                <div class="visa-information">
+
+
+                    <div class="visa-row">
+
+                        <span>Explorer</span>
+
+                        <strong>
+                            {{ name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="visa-row">
+
+                        <span>Destination</span>
+
+                        <strong>
+                            Japan
+                        </strong>
+
+                    </div>
+
+
+                    <div class="visa-row">
+
+                        <span>Language</span>
+
+                        <strong>
+                            Japanese
+                        </strong>
+
+                    </div>
+
+
+                    <div class="visa-row">
+
+                        <span>Passport</span>
+
+                        <strong>
+                            {{ passport_id }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ENTRY VISA STAMP -->
+
+                <div class="stamp">
+
+                    <strong>
+                        ENTRY VISA
+                    </strong>
+
+                    <div class="jp">
+                        日本
+                    </div>
+
+                    <small>
+                        APPROVED
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==============================================
+                 COURSE
+            =============================================== -->
+
+            <div class="course-card">
+
+
+                <div class="course-small">
+
+                    YOUR FIRST LANGUAGE
+
+                </div>
+
+
+                <h2>
+
+                    Beginner Japanese
+
+                </h2>
+
+
+                <p class="course-description">
+
+                    Start from the basics and progress
+                    through four beginner learning levels.
+                    Each level teaches you first,
+                    then lets you practise through
+                    MCQ-based challenges.
+
+                </p>
+
+
+
+                <div class="course-details">
+
+
+                    <div class="detail">
+
+                        <span class="detail-icon">
+                            ◈
+                        </span>
+
+                        4 Learning Levels
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <span class="detail-icon">
+                            ✓
+                        </span>
+
+                        MCQ Challenges
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <span class="detail-icon">
+                            🔊
+                        </span>
+
+                        Audio + Romaji
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <span class="detail-icon">
+                            ◉
+                        </span>
+
+                        Language Memory
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     THIS CONNECTS TO YOUR GAME ROADMAP
+                =========================================== -->
+
+                <a
+                    href="{{ url_for('japan_roadmap') }}"
+                    class="start-button"
+                >
+
+                    START JAPANESE LEARNING →
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             MESSAGE
+        =================================================== -->
+
+        <div class="bottom-message">
+
+            Learn the language.
+            <span>Unlock the journey.</span>
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

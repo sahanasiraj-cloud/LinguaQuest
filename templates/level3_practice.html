@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Level 3 Practice | LinguaQuest</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #44304f,
+                    #171329 55%,
+                    #090817
+                );
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            padding: 0 6%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(8,8,24,0.9);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #ff8dce;
+        }
+
+        .passport {
+            color: #bbbccd;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        /* PAGE */
+
+        .page {
+            width: 90%;
+            max-width: 850px;
+            margin: auto;
+            padding: 50px 0 80px;
+        }
+
+        .back {
+            color: #c6b8d4;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .heading {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .tag {
+            color: #f29bce;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #aaa7b9;
+            font-size: 14px;
+        }
+
+        /* PROGRESS */
+
+        .progress {
+            color: #e9a4cd;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 7px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border-radius: 20px;
+            overflow: hidden;
+
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 20%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff91ce,
+                    #aa7cff
+                );
+
+            transition: width 0.3s ease;
+        }
+
+        /* CARD */
+
+        .practice-card {
+            padding: 35px;
+
+            border-radius: 24px;
+
+            background:
+                rgba(20,19,45,0.92);
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,0.25);
+        }
+
+        .situation {
+            color: #ef9dca;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        #question {
+            font-size: 23px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        /* OPTIONS */
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            width: 100%;
+            padding: 16px;
+
+            text-align: left;
+
+            color: #ddd9e5;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 14px;
+
+            cursor: pointer;
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            transform: translateY(-2px);
+            border-color: #e58ac1;
+        }
+
+        .correct {
+            border-color: #7be0ae !important;
+
+            background:
+                rgba(80,190,130,0.15) !important;
+        }
+
+        .wrong {
+            border-color: #ff7d98 !important;
+
+            background:
+                rgba(220,70,100,0.14) !important;
+        }
+
+        /* FEEDBACK */
+
+        #feedback {
+            min-height: 25px;
+            margin-top: 20px;
+
+            font-size: 14px;
+            color: #d8b7cf;
+        }
+
+        #nextButton {
+            display: none;
+
+            margin-top: 20px;
+            padding: 13px 25px;
+
+            border: none;
+            border-radius: 25px;
+
+            background: white;
+            color: #32162c;
+
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* COMPLETE */
+
+        .complete {
+            display: none;
+
+            text-align: center;
+
+            padding: 45px 25px;
+
+            border-radius: 24px;
+
+            background:
+                rgba(20,19,45,0.92);
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+        }
+
+        .complete-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .complete h2 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .complete p {
+            color: #aaa7b9;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .challenge-button {
+            display: inline-block;
+
+            padding: 15px 30px;
+
+            border-radius: 30px;
+
+            background: white;
+            color: #32162c;
+
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        @media(max-width: 600px) {
+
+            h1 {
+                font-size: 31px;
+            }
+
+            .practice-card {
+                padding: 25px;
+            }
+
+            .passport {
+                display: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        Lingua<span>Quest</span>
+    </div>
+
+    <div class="passport">
+        POLYGLOT PASSPORT • {{ passport_id }}
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+
+    <a
+        href="/japan/level/3"
+        class="back"
+    >
+        ← BACK TO LESSON
+    </a>
+
+
+    <section class="heading">
+
+        <div class="tag">
+            LEVEL 03 • GUIDED PRACTICE
+        </div>
+
+        <h1>
+            Shopping Practice 🛍️
+        </h1>
+
+        <p>
+            Use what you learned in real shopping situations.
+        </p>
+
+    </section>
+
+
+    <div
+        class="progress"
+        id="progress"
+    >
+        PRACTICE 1 / 5
+    </div>
+
+
+    <div class="progress-bar">
+
+        <div
+            class="progress-fill"
+            id="progressFill"
+        ></div>
+
+    </div>
+
+
+    <section
+        class="practice-card"
+        id="practiceCard"
+    >
+
+        <div class="situation">
+            REAL-LIFE SITUATION
+        </div>
+
+        <div id="question"></div>
+
+        <div
+            class="options"
+            id="options"
+        ></div>
+
+        <div id="feedback"></div>
+
+        <button
+            id="nextButton"
+            onclick="nextQuestion()"
+        >
+            NEXT →
+        </button>
+
+    </section>
+
+
+    <!-- COMPLETE -->
+
+    <section
+        class="complete"
+        id="completeArea"
+    >
+
+        <div class="complete-icon">
+            🛍️
+        </div>
+
+        <h2>
+            Practice Complete!
+        </h2>
+
+        <p>
+            Nice work! You can now ask about
+            prices, recognise basic numbers and
+            make a simple purchase.
+        </p>
+
+        <a
+            href="/japan/level/3/challenge"
+            class="challenge-button"
+        >
+            START LEVEL 3 CHALLENGE →
+        </a>
+
+    </section>
+
+
+</main>
+
+
+<script>
+
+
+const questions = [
+
+    {
+        question:
+            "You see a souvenir you like. How do you ask 'How much is this?'",
+
+        options: [
+            "Kore wa ikura desu ka?",
+            "Takai desu",
+            "Kore o kudasai"
+        ],
+
+        correct: 0,
+
+        explanation:
+            "Correct! 'Kore wa ikura desu ka?' means 'How much is this?'"
+    },
+
+
+    {
+        question:
+            "The shopkeeper says 'Go'. Which number did you hear?",
+
+        options: [
+            "2",
+            "5",
+            "10"
+        ],
+
+        correct: 1,
+
+        explanation:
+            "Correct! 'Go' means 5."
+    },
+
+
+    {
+        question:
+            "You've decided to buy the item. What should you say?",
+
+        options: [
+            "Arimasu ka?",
+            "Kore o kudasai",
+            "Takai desu"
+        ],
+
+        correct: 1,
+
+        explanation:
+            "Correct! 'Kore o kudasai' means 'This, please.'"
+    },
+
+
+    {
+        question:
+            "What does 'Takai desu' mean?",
+
+        options: [
+            "It is expensive.",
+            "Do you have it?",
+            "How much is this?"
+        ],
+
+        correct: 0,
+
+        explanation:
+            "Correct! 'Takai desu' means 'It is expensive.'"
+    },
+
+
+    {
+        question:
+            "You want to know whether an item is available. Which phrase is useful?",
+
+        options: [
+            "Juu",
+            "Arimasu ka?",
+            "Kore wa ikura desu ka?"
+        ],
+
+        correct: 1,
+
+        explanation:
+            "Correct! 'Arimasu ka?' can be used to ask whether something is available."
+    }
+
+];
+
+
+let currentQuestion = 0;
+let answered = false;
+
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q =
+        questions[currentQuestion];
+
+
+    document.getElementById(
+        "progress"
+    ).textContent =
+        "PRACTICE " +
+        (currentQuestion + 1) +
+        " / " +
+        questions.length;
+
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+        (
+            ((currentQuestion + 1) /
+            questions.length) * 100
+        ) + "%";
+
+
+    document.getElementById(
+        "question"
+    ).textContent =
+        q.question;
+
+
+    document.getElementById(
+        "feedback"
+    ).textContent = "";
+
+
+    document.getElementById(
+        "nextButton"
+    ).style.display =
+        "none";
+
+
+    const options =
+        document.getElementById(
+            "options"
+        );
+
+
+    options.innerHTML = "";
+
+
+    q.options.forEach(
+        function(option, index) {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "option";
+
+
+            button.textContent =
+                option;
+
+
+            button.onclick =
+                function() {
+
+                    checkAnswer(
+                        index,
+                        button
+                    );
+
+                };
+
+
+            options.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+function checkAnswer(
+    selected,
+    button
+) {
+
+    if (answered) {
+        return;
+    }
+
+
+    const q =
+        questions[currentQuestion];
+
+
+    if (selected === q.correct) {
+
+        answered = true;
+
+        button.classList.add(
+            "correct"
+        );
+
+
+        document.getElementById(
+            "feedback"
+        ).textContent =
+            q.explanation;
+
+
+        document.querySelectorAll(
+            ".option"
+        ).forEach(
+            function(btn) {
+
+                btn.disabled = true;
+
+            }
+        );
+
+
+        document.getElementById(
+            "nextButton"
+        ).style.display =
+            "inline-block";
+
+    }
+
+    else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+
+        document.getElementById(
+            "feedback"
+        ).textContent =
+            "Not quite — try again.";
+
+    }
+
+}
+
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (
+        currentQuestion <
+        questions.length
+    ) {
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        document.getElementById(
+            "practiceCard"
+        ).style.display =
+            "none";
+
+
+        document.getElementById(
+            "progress"
+        ).style.display =
+            "none";
+
+
+        document.querySelector(
+            ".progress-bar"
+        ).style.display =
+            "none";
+
+
+        document.getElementById(
+            "completeArea"
+        ).style.display =
+            "block";
+
+    }
+
+}
+
+
+loadQuestion();
+
+
+</script>
+
+
+</body>
+</html>

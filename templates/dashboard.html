@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Profile | LinguaQuest</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #49345b,
+                    #171329 50%,
+                    #090817
+                );
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            min-height: 70px;
+            padding: 0 6%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(8,8,24,0.94);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .logo span {
+            color: #ff8dce;
+        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+        .nav-links a {
+            color: #bbb8c9;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover {
+            color: #ff9fd4;
+        }
+
+        .logout {
+            padding: 9px 17px;
+            border-radius: 20px;
+
+            border:
+                1px solid rgba(255,255,255,0.15);
+        }
+
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            width: 90%;
+            max-width: 1100px;
+
+            margin: auto;
+            padding: 45px 0 80px;
+        }
+
+        .page-label {
+            color: #f3a2d1;
+
+            font-size: 10px;
+            letter-spacing: 3px;
+
+            margin-bottom: 10px;
+        }
+
+        .page h1 {
+            font-size: 37px;
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            color: #aaa7b9;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+
+        /* =========================
+           PROFILE HERO
+        ========================= */
+
+        .profile-card {
+            display: grid;
+            grid-template-columns:
+                auto 1fr auto;
+
+            gap: 25px;
+            align-items: center;
+
+            padding: 30px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(54,35,75,0.96),
+                    rgba(22,19,48,0.96)
+                );
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.25);
+
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border:
+                3px solid rgba(255,157,212,0.5);
+
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-fallback {
+            font-size: 45px;
+        }
+
+        .profile-info h2 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .passport-id {
+            color: #ffacd8;
+
+            font-size: 11px;
+            letter-spacing: 2px;
+
+            margin-bottom: 12px;
+        }
+
+        .destination {
+            color: #bdb8c9;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .progress-ring {
+            width: 100px;
+            height: 100px;
+
+            border-radius: 50%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                6px solid #ff8dce;
+        }
+
+        .progress-ring strong {
+            font-size: 25px;
+        }
+
+        .progress-ring span {
+            font-size: 9px;
+            color: #aaa7b9;
+        }
+
+
+        /* =========================
+           GRID
+        ========================= */
+
+        .dashboard-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.4fr 0.8fr;
+
+            gap: 25px;
+        }
+
+        .card {
+            padding: 27px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(20,19,45,0.94);
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            color: #8f8b9e;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+
+        /* =========================
+           LEVEL PROGRESS
+        ========================= */
+
+        .level {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.06);
+        }
+
+        .level:last-child {
+            border-bottom: none;
+        }
+
+        .level-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .level-number {
+            width: 37px;
+            height: 37px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .level-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .level-score {
+            color: #918da1;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .completed {
+            color: #70dfa8;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .not-completed {
+            color: #777486;
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           REVIEW CARD
+        ========================= */
+
+        .review-number {
+            font-size: 46px;
+            font-weight: 900;
+            color: #ff9dd4;
+        }
+
+        .review-label {
+            color: #aaa7b9;
+            font-size: 12px;
+            margin: 4px 0 20px;
+        }
+
+        .review-button,
+        .journey-button {
+            display: inline-block;
+
+            padding: 12px 20px;
+
+            border-radius: 25px;
+
+            background: white;
+            color: #32162c;
+
+            text-decoration: none;
+
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+
+        /* =========================
+           PASSPORT
+        ========================= */
+
+        .passport-card {
+            position: relative;
+
+            padding: 28px;
+
+            min-height: 230px;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f4ead8,
+                    #ddc9a8
+                );
+
+            color: #382c28;
+
+            overflow: hidden;
+        }
+
+        .passport-top {
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .passport-country {
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .passport-owner {
+            margin-top: 8px;
+
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .mini-stamp {
+            width: 110px;
+            height: 110px;
+
+            margin: 18px auto 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            border:
+                5px double #a73a3a;
+
+            border-radius: 50%;
+
+            color: #a73a3a;
+
+            font-size: 12px;
+            font-weight: 900;
+
+            transform: rotate(-10deg);
+        }
+
+        .passport-pending {
+            margin-top: 35px;
+
+            text-align: center;
+
+            color: #7b675f;
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           ACHIEVEMENT
+        ========================= */
+
+        .achievement {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,196,93,0.08);
+
+            border:
+                1px solid rgba(255,196,93,0.15);
+        }
+
+        .achievement-icon {
+            font-size: 35px;
+        }
+
+        .achievement strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .achievement span {
+            color: #aaa7b9;
+            font-size: 11px;
+        }
+
+        .locked-achievement {
+            opacity: 0.45;
+        }
+
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+        }
+
+        .stat {
+            padding: 18px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            background:
+                rgba(255,255,255,0.045);
+        }
+
+        .stat strong {
+            display: block;
+
+            font-size: 25px;
+            color: #ffadd9;
+        }
+
+        .stat span {
+            color: #8e8a9c;
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 750px) {
+
+            .profile-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .avatar,
+            .progress-ring {
+                margin: auto;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        Lingua<span>Quest</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/japan/roadmap">
+            Journey
+        </a>
+<a href="/dashboard">
+    My Profile
+</a>
+
+<a href="/forgot-words">
+    Forgot Words
+</a>
+
+<a href="/review-words">
+    Review Words
+</a>
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+
+    <div class="page-label">
+        PLAYER PROFILE
+    </div>
+
+    <h1>
+        Welcome back, {{ name }} 👋
+    </h1>
+
+    <p class="intro">
+        Your language journey,
+        progress and passport all in one place.
+    </p>
+
+
+    <!-- PROFILE -->
+
+    <section class="profile-card">
+
+
+        <div class="avatar">
+
+            {% if avatar == "nova" %}
+
+                <img
+                    src="{{ url_for('static', filename='images/avatars/nova.png') }}"
+                    alt="Nova"
+                >
+
+            {% elif avatar == "atlas" %}
+
+                <img
+                    src="{{ url_for('static', filename='images/avatars/atlas.png') }}"
+                    alt="Atlas"
+                >
+
+            {% else %}
+
+                <div class="avatar-fallback">
+                    🧭
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <h2>
+                {{ name }}
+            </h2>
+
+            <div class="passport-id">
+                POLYGLOT PASSPORT • {{ passport_id }}
+            </div>
+
+            <div class="destination">
+
+                📍 Destination:
+                {{ current_country or "Japan" }}
+
+                <br>
+
+                🗣️ Learning:
+                {{ current_language or "Japanese" }}
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-ring">
+
+            <strong>
+                {{ completed_levels }}/4
+            </strong>
+
+            <span>
+                LEVELS COMPLETE
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+
+    <div class="dashboard-grid">
+
+
+        <!-- LEFT -->
+
+        <div>
+
+
+            <!-- JOURNEY PROGRESS -->
+
+            <section class="card">
+
+                <h2 class="card-title">
+                    🗺️ Japan Journey
+                </h2>
+
+                <p class="card-subtitle">
+                    Your progress through beginner Japanese.
+                </p>
+
+
+                {% set level_names = {
+                    1: "First Words",
+                    2: "Everyday Requests",
+                    3: "Getting Around",
+                    4: "Real-Life Japanese"
+                } %}
+
+
+                {% for level in [1,2,3,4] %}
+
+                    <div class="level">
+
+                        <div class="level-left">
+
+                            <div class="level-number">
+                                {{ level }}
+                            </div>
+
+                            <div>
+
+                                <div class="level-name">
+                                    {{ level_names[level] }}
+                                </div>
+
+                                {% if level in progress %}
+
+                                    <div class="level-score">
+                                        Score:
+                                        {{ progress[level]["score"] }}
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="level-score">
+                                        No score yet
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        {% if
+                            level in progress
+                            and progress[level]["completed"] == 1
+                        %}
+
+                            <div class="completed">
+                                ✓ COMPLETED
+                            </div>
+
+                        {% else %}
+
+                            <div class="not-completed">
+                                NOT COMPLETED
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <br>
+
+                <a
+                    href="/japan/roadmap"
+                    class="journey-button"
+                >
+                    CONTINUE JOURNEY →
+                </a>
+
+            </section>
+
+
+
+            <!-- ACHIEVEMENT -->
+
+            <section class="card">
+
+                <h2 class="card-title">
+                    🏆 Achievements
+                </h2>
+
+                <p class="card-subtitle">
+                    Milestones from your travels.
+                </p>
+
+
+                {% if japan_completed %}
+
+                    <div class="achievement">
+
+                        <div class="achievement-icon">
+                            🏆
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Japan Beginner Journey Completed
+                            </strong>
+
+                            <span>
+                                Completed all four beginner
+                                Japanese levels.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div
+                        class="
+                            achievement
+                            locked-achievement
+                        "
+                    >
+
+                        <div class="achievement-icon">
+                            🔒
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Japan Journey
+                            </strong>
+
+                            <span>
+                                Complete all four levels
+                                to unlock this achievement.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+        </div>
+
+
+
+        <!-- RIGHT -->
+
+        <div>
+
+
+            <!-- REVIEW WORDS -->
+
+            <section class="card">
+
+                <h2 class="card-title">
+                    ❌ Words to Review
+                </h2>
+
+                <p class="card-subtitle">
+                    Practice words you found difficult.
+                </p>
+
+
+                <div class="review-number">
+                    {{ mistake_count }}
+                </div>
+
+                <div class="review-label">
+                    words waiting for review
+                </div>
+
+
+                <a
+                    href="/review-words"
+                    class="review-button"
+                >
+                    REVIEW WORDS →
+                </a>
+
+            </section>
+
+
+
+            <!-- STATS -->
+
+            <section class="card">
+
+                <h2 class="card-title">
+                    📊 Learning Stats
+                </h2>
+
+                <p class="card-subtitle">
+                    A quick look at your progress.
+                </p>
+
+
+                <div class="stats">
+
+                    <div class="stat">
+
+                        <strong>
+                            {{ completed_levels }}
+                        </strong>
+
+                        <span>
+                            LEVELS COMPLETE
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <strong>
+                            {{ reviewed_count }}
+                        </strong>
+
+                        <span>
+                            WORDS REVIEWED
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PASSPORT -->
+
+            <section class="card">
+
+                <h2 class="card-title">
+                    🛂 My Passport
+                </h2>
+
+                <p class="card-subtitle">
+                    Your collected destination stamps.
+                </p>
+
+
+                <div class="passport-card">
+
+                    <div class="passport-top">
+                        LINGUAQUEST • POLYGLOT PASSPORT
+                    </div>
+
+
+                    <div class="passport-country">
+                        JAPAN 🇯🇵
+                    </div>
+
+
+                    <div class="passport-owner">
+                        TRAVELLER • {{ name }}
+                        <br>
+                        {{ passport_id }}
+                    </div>
+
+
+                    {% if japan_completed %}
+
+                        <div class="mini-stamp">
+                            JAPAN
+                            <br>
+                            COMPLETED
+                            <br>
+                            ✓
+                        </div>
+
+                    {% else %}
+
+                        <div class="passport-pending">
+
+                            🔒 Stamp not collected yet.
+
+                            <br>
+
+                            Complete your Japan journey
+                            to earn it.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Your Journey Begins | LinguaQuest
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 50% 10%,
+                    rgba(54, 220, 255, 0.16),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 20% 80%,
+                    rgba(57, 220, 168, 0.08),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    145deg,
+                    #020a10,
+                    #061823 55%,
+                    #02090f
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow-x: hidden;
+        }
+
+
+        .journey-page {
+            width: 100%;
+
+            min-height: 100vh;
+
+            padding: 40px 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .journey-card {
+            width: min(
+                720px,
+                94vw
+            );
+
+            padding:
+                48px 52px;
+
+            text-align: center;
+
+            border:
+                1px solid
+                rgba(84, 225, 255, 0.20);
+
+            border-radius: 26px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(7, 31, 42, 0.94),
+                    rgba(3, 18, 27, 0.96)
+                );
+
+            box-shadow:
+                0 30px 80px
+                rgba(0, 0, 0, 0.45),
+                inset 0 0 35px
+                rgba(53, 216, 244, 0.03);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .journey-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 12%;
+            right: 12%;
+
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    #5be7ff,
+                    transparent
+                );
+
+            box-shadow:
+                0 0 16px
+                rgba(91, 231, 255, 0.7);
+        }
+
+
+        .journey-kicker {
+            margin: 0;
+
+            color: #64e7ff;
+
+            font-size: 11px;
+
+            letter-spacing: 3px;
+
+            font-weight: bold;
+        }
+
+
+        .journey-card h1 {
+            margin:
+                16px 0 8px;
+
+            font-size:
+                clamp(
+                    38px,
+                    5vw,
+                    58px
+                );
+
+            line-height: 1.05;
+
+            font-weight: 700;
+
+            color: #f2fbff;
+        }
+
+
+        .journey-card h2 {
+            margin:
+                0 0 18px;
+
+            color: #6fe8b4;
+
+            font-size: 23px;
+
+            font-weight: 600;
+        }
+
+
+        .journey-description {
+            max-width: 540px;
+
+            margin:
+                0 auto 25px;
+
+            color: #9db2ba;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+
+        .journey-explorer {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            margin:
+                22px auto;
+
+            color: #d7edf2;
+
+            font-size: 14px;
+        }
+
+
+        .journey-explorer strong {
+            color: #67e8ff;
+
+            text-transform: capitalize;
+        }
+
+
+        .passport-card {
+            width: fit-content;
+
+            margin:
+                24px auto;
+
+            padding:
+                12px 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            border:
+                1px solid
+                rgba(86, 218, 244, 0.20);
+
+            border-radius: 12px;
+
+            background:
+                rgba(255, 255, 255, 0.035);
+        }
+
+
+        .passport-card > span {
+            font-size: 24px;
+        }
+
+
+        .passport-card small {
+            display: block;
+
+            color: #668995;
+
+            font-size: 8px;
+
+            letter-spacing: 1px;
+        }
+
+
+        .passport-card strong {
+            display: block;
+
+            margin-top: 3px;
+
+            color: #5de0f5;
+
+            font-size: 14px;
+        }
+
+
+        .journey-checklist {
+            width:
+                min(
+                    430px,
+                    100%
+                );
+
+            margin:
+                26px auto;
+
+            display: grid;
+
+            gap: 10px;
+
+            text-align: left;
+        }
+
+
+        .journey-check {
+            padding:
+                11px 14px;
+
+            border:
+                1px solid
+                rgba(80, 210, 235, 0.10);
+
+            border-radius: 9px;
+
+            background:
+                rgba(5, 37, 48, 0.42);
+
+            color: #91aab2;
+
+            font-size: 12px;
+        }
+
+
+        .journey-check.complete {
+            color: #67e4ad;
+        }
+
+
+        .journey-check.current {
+            color: #68e6ff;
+
+            border-color:
+                rgba(80, 220, 245, 0.23);
+
+            box-shadow:
+                inset 0 0 14px
+                rgba(66, 220, 246, 0.04);
+        }
+
+
+        .journey-message {
+            margin:
+                25px auto 0;
+
+            color: #91aab3;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        .world-map-button {
+            margin-top: 28px;
+
+            padding:
+                15px 28px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 14px;
+
+            min-width: 250px;
+
+            border:
+                1px solid #5ce2f6;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            color: #021015;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #43d7ef,
+                    #6de8b5
+                );
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            box-shadow:
+                0 0 20px
+                rgba(67, 215, 239, 0.15);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .world-map-button:hover {
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 10px 30px
+                rgba(67, 215, 239, 0.25);
+        }
+
+
+        .world-map-button span {
+            font-size: 16px;
+        }
+
+
+        @media
+        (max-width: 600px) {
+
+            .journey-card {
+                padding:
+                    35px 22px;
+            }
+
+            .journey-card h1 {
+                font-size: 36px;
+            }
+
+            .world-map-button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="journey-page">
+
+
+        <section class="journey-card">
+
+
+            <p class="journey-kicker">
+
+                ✦ EXPLORER READY
+
+            </p>
+
+
+            <h1>
+
+                Your Journey Begins
+
+            </h1>
+
+
+            <h2>
+
+                Welcome, {{ name }}.
+
+            </h2>
+
+
+            <p class="journey-description">
+
+                Your explorer is prepared and your
+                Polyglot Passport is ready.
+
+                The next step is to choose where your
+                first language adventure will begin.
+
+            </p>
+
+
+
+            <div class="journey-explorer">
+
+                🧭 Your explorer:
+
+                <strong>
+
+                    {{ avatar|capitalize }}
+
+                </strong>
+
+            </div>
+
+
+
+            <div class="passport-card">
+
+                <span>
+                    🛂
+                </span>
+
+                <div>
+
+                    <small>
+                        POLYGLOT PASSPORT
+                    </small>
+
+                    <strong>
+                        {{ passport_id }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="journey-checklist">
+
+
+                <div class="journey-check complete">
+
+                    ✓ Account Created
+
+                </div>
+
+
+                <div class="journey-check complete">
+
+                    ✓ Explorer Selected
+
+                </div>
+
+
+                <div class="journey-check complete">
+
+                    ✓ Journey Unlocked
+
+                </div>
+
+
+                <div class="journey-check current">
+
+                    🌍 Destination Selection Ready
+
+                </div>
+
+
+            </div>
+
+
+
+            <p class="journey-message">
+
+                The world is waiting.
+
+                Choose your first destination and begin
+                learning through the journey.
+
+            </p>
+
+
+
+            <a
+                href="{{ url_for('destination') }}"
+                class="world-map-button"
+            >
+
+                ENTER WORLD MAP
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Level 1 - First Words | LinguaQuest</title>
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 75% 15%,
+                    rgba(221, 102, 185, 0.16),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #08091a,
+                    #11142c,
+                    #18152e
+                );
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            background: rgba(7, 8, 24, 0.92);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+
+            backdrop-filter: blur(14px);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #ff8dce;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .passport {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #aeb0c4;
+        }
+
+        .back-link {
+            color: #e8b6d4;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+
+        /* =========================================
+           PAGE
+        ========================================= */
+
+        .page {
+            width: 90%;
+            max-width: 1050px;
+
+            margin: auto;
+
+            padding: 45px 0 80px;
+        }
+
+
+        /* =========================================
+           LEVEL HEADER
+        ========================================= */
+
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+
+            gap: 30px;
+
+            margin-bottom: 28px;
+        }
+
+        .level-small {
+            color: #f1a6d1;
+
+            font-size: 11px;
+            letter-spacing: 3px;
+
+            margin-bottom: 8px;
+        }
+
+        .level-header h1 {
+            font-size: 40px;
+            margin-bottom: 9px;
+        }
+
+        .level-header p {
+            color: #b8b9c9;
+            font-size: 14px;
+            line-height: 1.6;
+
+            max-width: 580px;
+        }
+
+        .level-badge {
+            white-space: nowrap;
+
+            padding: 10px 17px;
+
+            border-radius: 25px;
+
+            background:
+                rgba(255, 130, 201, 0.12);
+
+            border:
+                1px solid rgba(255, 143, 207, 0.35);
+
+            color: #ffd1ea;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           PROGRESS
+        ========================================= */
+
+        .progress-section {
+            margin-bottom: 35px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+
+            font-size: 11px;
+
+            color: #a9aabc;
+
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 7px;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,0.08);
+        }
+
+        .progress-fill {
+            width: 20%;
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #f47abb,
+                    #b16dff
+                );
+        }
+
+
+        /* =========================================
+           INTRO CARD
+        ========================================= */
+
+        .intro-card {
+            padding: 24px 28px;
+
+            margin-bottom: 25px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(42, 25, 60, 0.88),
+                    rgba(19, 18, 44, 0.94)
+                );
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+        }
+
+        .intro-card h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .intro-card p {
+            color: #bfc0cf;
+
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           PHRASES
+        ========================================= */
+
+        .section-title {
+            margin: 35px 0 18px;
+        }
+
+        .section-title span {
+            color: #ef9ccc;
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+        }
+
+        .section-title h2 {
+            margin-top: 6px;
+            font-size: 25px;
+        }
+
+        .phrase-list {
+            display: grid;
+            gap: 15px;
+        }
+
+
+        /* =========================================
+           PHRASE CARD
+        ========================================= */
+
+        .phrase-card {
+            display: grid;
+
+            grid-template-columns:
+                65px
+                1fr
+                auto;
+
+            align-items: center;
+
+            gap: 20px;
+
+            padding: 20px 23px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(20, 19, 45, 0.86);
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            transition: 0.25s;
+        }
+
+        .phrase-card:hover {
+            transform: translateY(-2px);
+
+            border-color:
+                rgba(245, 136, 200, 0.38);
+
+            background:
+                rgba(29, 22, 52, 0.94);
+        }
+
+
+        /* AUDIO BUTTON */
+
+        .audio-button {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid rgba(255, 151, 210, 0.45);
+
+            background:
+                rgba(255, 120, 196, 0.12);
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            transition: 0.2s;
+        }
+
+        .audio-button:hover {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef78b8,
+                    #ac69f4
+                );
+
+            transform: scale(1.06);
+        }
+
+
+        /* PHRASE TEXT */
+
+        .romaji {
+            font-size: 21px;
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .meaning {
+            color: #f2b5d7;
+
+            font-size: 13px;
+
+            margin-bottom: 6px;
+        }
+
+        .japanese {
+            color: #9294a9;
+
+            font-size: 14px;
+        }
+
+        .exposure {
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+            color: #707286;
+
+            margin-left: 8px;
+        }
+
+
+        /* NUMBER */
+
+        .phrase-number {
+            font-size: 12px;
+
+            color: #6f7085;
+
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================================
+           REMEMBER BOX
+        ========================================= */
+
+        .remember-box {
+            margin-top: 28px;
+
+            padding: 20px 24px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(240, 121, 184, 0.08);
+
+            border:
+                1px solid rgba(240, 121, 184, 0.22);
+        }
+
+        .remember-box strong {
+            display: block;
+
+            color: #f3add3;
+
+            margin-bottom: 6px;
+
+            font-size: 13px;
+        }
+
+        .remember-box p {
+            color: #b8b9c8;
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           PRACTICE PREVIEW
+        ========================================= */
+
+        .practice {
+            margin-top: 35px;
+
+            padding: 30px;
+
+            border-radius: 22px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(38, 27, 59, 0.95),
+                    rgba(17, 17, 41, 0.96)
+                );
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+        }
+
+        .practice-small {
+            color: #f0a4ce;
+
+            font-size: 10px;
+            letter-spacing: 3px;
+
+            margin-bottom: 8px;
+        }
+
+        .practice h2 {
+            font-size: 24px;
+
+            margin-bottom: 9px;
+        }
+
+        .practice p {
+            color: #b7b8c8;
+
+            max-width: 600px;
+
+            margin: auto;
+
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           BUTTON
+        ========================================= */
+
+        .challenge-button {
+            display: inline-block;
+
+            margin-top: 22px;
+
+            padding: 14px 35px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.5px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ef73b6,
+                    #ae69f6
+                );
+
+            box-shadow:
+                0 10px 30px
+                rgba(211, 89, 188, 0.25);
+
+            transition: 0.25s;
+        }
+
+        .challenge-button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 40px
+                rgba(211, 89, 188, 0.42);
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media(max-width: 700px) {
+
+            .passport {
+                display: none;
+            }
+
+            .level-header {
+                display: block;
+            }
+
+            .level-badge {
+                display: inline-block;
+                margin-top: 18px;
+            }
+
+            .level-header h1 {
+                font-size: 32px;
+            }
+
+            .phrase-card {
+                grid-template-columns:
+                    50px
+                    1fr;
+
+                gap: 14px;
+            }
+
+            .phrase-number {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Lingua<span>Quest</span>
+    </div>
+
+
+    <div class="nav-right">
+
+        <a
+            href="{{ url_for('japan_roadmap') }}"
+            class="back-link"
+        >
+            ← Roadmap
+        </a>
+
+
+        <div class="passport">
+            {{ passport_id }}
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<main class="page">
+
+
+    <!-- =====================================
+         LEVEL INFORMATION
+    ====================================== -->
+
+    <section class="level-header">
+
+        <div>
+
+            <div class="level-small">
+                JAPAN • BEGINNER JAPANESE • LEVEL 01
+            </div>
+
+            <h1>
+                First Words
+            </h1>
+
+            <p>
+                Start with the Japanese words and expressions
+                you'll use most often. Listen, understand the
+                meaning, and become familiar with each phrase
+                before beginning your challenge.
+            </p>
+
+        </div>
+
+
+        <div class="level-badge">
+            ● CURRENT LEVEL
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         PROGRESS
+    ====================================== -->
+
+    <section class="progress-section">
+
+        <div class="progress-info">
+
+            <span>
+                LEARNING PROGRESS
+            </span>
+
+            <span>
+                Teaching
+            </span>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         INTRODUCTION
+    ====================================== -->
+
+    <section class="intro-card">
+
+        <h2>
+            Before you begin
+        </h2>
+
+        <p>
+            You don't need to memorize Japanese characters.
+            Focus on the pronunciation, Romaji and meaning.
+            The Japanese writing is shown only to help you
+            become familiar with how the language looks.
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================
+         LEARNING CONTENT
+    ====================================== -->
+
+    <div class="section-title">
+
+        <span>
+            LEARN
+        </span>
+
+        <h2>
+            Your First Japanese Words
+        </h2>
+
+    </div>
+
+
+
+    <section class="phrase-list">
+
+
+        <!-- HELLO -->
+
+        <article class="phrase-card">
+
+            <button
+                class="audio-button"
+                type="button"
+                data-speech="こんにちは"
+                aria-label="Listen to Konnichiwa"
+            >
+                🔊
+            </button>
+
+
+            <div>
+
+                <div class="romaji">
+                    Konnichiwa
+                </div>
+
+                <div class="meaning">
+                    Hello
+                </div>
+
+                <div class="japanese">
+                    こんにちは
+
+                    <span class="exposure">
+                        JAPANESE
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="phrase-number">
+                01
+            </div>
+
+        </article>
+
+
+
+        <!-- GOOD MORNING -->
+
+        <article class="phrase-card">
+
+            <button
+                class="audio-button"
+                type="button"
+                data-speech="おはようございます"
+                aria-label="Listen to Ohayou gozaimasu"
+            >
+                🔊
+            </button>
+
+
+            <div>
+
+                <div class="romaji">
+                    Ohayou gozaimasu
+                </div>
+
+                <div class="meaning">
+                    Good morning
+                </div>
+
+                <div class="japanese">
+                    おはようございます
+
+                    <span class="exposure">
+                        JAPANESE
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="phrase-number">
+                02
+            </div>
+
+        </article>
+
+
+
+        <!-- THANK YOU -->
+
+        <article class="phrase-card">
+
+            <button
+                class="audio-button"
+                type="button"
+                data-speech="ありがとうございます"
+                aria-label="Listen to Arigatou gozaimasu"
+            >
+                🔊
+            </button>
+
+
+            <div>
+
+                <div class="romaji">
+                    Arigatou gozaimasu
+                </div>
+
+                <div class="meaning">
+                    Thank you
+                </div>
+
+                <div class="japanese">
+                    ありがとうございます
+
+                    <span class="exposure">
+                        JAPANESE
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="phrase-number">
+                03
+            </div>
+
+        </article>
+
+
+
+        <!-- YES -->
+
+        <article class="phrase-card">
+
+            <button
+                class="audio-button"
+                type="button"
+                data-speech="はい"
+                aria-label="Listen to Hai"
+            >
+                🔊
+            </button>
+
+
+            <div>
+
+                <div class="romaji">
+                    Hai
+                </div>
+
+                <div class="meaning">
+                    Yes
+                </div>
+
+                <div class="japanese">
+                    はい
+
+                    <span class="exposure">
+                        JAPANESE
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="phrase-number">
+                04
+            </div>
+
+        </article>
+
+
+
+        <!-- NO -->
+
+        <article class="phrase-card">
+
+            <button
+                class="audio-button"
+                type="button"
+                data-speech="いいえ"
+                aria-label="Listen to Iie"
+            >
+                🔊
+            </button>
+
+
+            <div>
+
+                <div class="romaji">
+                    Iie
+                </div>
+
+                <div class="meaning">
+                    No
+                </div>
+
+                <div class="japanese">
+                    いいえ
+
+                    <span class="exposure">
+                        JAPANESE
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="phrase-number">
+                05
+            </div>
+
+        </article>
+
+
+
+        <!-- EXCUSE ME -->
+
+        <article class="phrase-card">
+
+            <button
+                class="audio-button"
+                type="button"
+                data-speech="すみません"
+                aria-label="Listen to Sumimasen"
+            >
+                🔊
+            </button>
+
+
+            <div>
+
+                <div class="romaji">
+                    Sumimasen
+                </div>
+
+                <div class="meaning">
+                    Excuse me / Sorry
+                </div>
+
+                <div class="japanese">
+                    すみません
+
+                    <span class="exposure">
+                        JAPANESE
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="phrase-number">
+                06
+            </div>
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         REMEMBER
+    ====================================== -->
+
+    <section class="remember-box">
+
+        <strong>
+            💡 Quick Tip
+        </strong>
+
+        <p>
+            Don't worry about memorizing everything immediately.
+            Listen to each phrase more than once and focus on
+            connecting its sound with its meaning.
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================
+         GUIDED PRACTICE / CHALLENGE
+    ====================================== -->
+
+    <section class="practice">
+
+        <div class="practice-small">
+            NEXT • GUIDED PRACTICE
+        </div>
+
+        <h2>
+            Ready to use what you learned?
+        </h2>
+
+        <p>
+            Your first challenge will use only the words
+            taught above. Choose the correct answer in
+            short meaning, situation and response questions.
+        </p>
+
+
+        <!--
+            We will connect this button to the Level 1
+            MCQ challenge in the next step.
+        -->
+
+        <a
+    href="/japan/level/1/practice"
+    class="challenge-button"
+>
+    START PRACTICE →
+</a>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================================
+     AUDIO
+========================================= -->
+
+<script>
+
+    const audioButtons =
+        document.querySelectorAll(".audio-button");
+
+
+    audioButtons.forEach(function(button) {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                const text =
+                    button.getAttribute("data-speech");
+
+
+                if (
+                    "speechSynthesis" in window
+                ) {
+
+                    window.speechSynthesis.cancel();
+
+
+                    const speech =
+                        new SpeechSynthesisUtterance(text);
+
+
+                    speech.lang = "ja-JP";
+
+                    speech.rate = 0.82;
+
+                    speech.pitch = 1;
+
+
+                    window.speechSynthesis.speak(
+                        speech
+                    );
+
+                }
+
+            }
+        );
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

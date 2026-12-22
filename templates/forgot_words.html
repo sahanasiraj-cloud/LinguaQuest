@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Forgot Words • LinguaQuest</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07111f,
+                    #10283a,
+                    #07111f
+                );
+
+            color: white;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            min-height: 70px;
+
+            padding: 0 6%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background:
+                rgba(8, 8, 24, 0.94);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+
+        }
+
+
+        .logo {
+
+            font-size: 24px;
+
+            font-weight: 900;
+
+            color: white;
+
+        }
+
+
+        .logo span {
+
+            color: #ff8dce;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .nav-links a {
+
+            color: #bbb8c9;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: #ff9fd4;
+
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .forgot-container {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            padding: 60px 0 80px;
+
+        }
+
+
+        .forgot-header {
+
+            text-align: center;
+
+            margin-bottom: 40px;
+
+        }
+
+
+        .forgot-header h1 {
+
+            font-size: 42px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .forgot-header p {
+
+            color: #aaa7b9;
+
+            font-size: 16px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================
+           WORD CARD
+        ========================= */
+
+        .forgot-card {
+
+            background: white;
+
+            color: #30384a;
+
+            border-radius: 28px;
+
+            padding: 30px;
+
+            margin-bottom: 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 30px;
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,0.18);
+
+        }
+
+
+        .word-info {
+
+            flex: 1;
+
+        }
+
+
+        .word-info h2 {
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .word-info p {
+
+            font-size: 17px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .word-context {
+
+            color: #777;
+
+            font-size: 14px !important;
+
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .word-actions {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+            min-width: 150px;
+
+        }
+
+
+        .word-button {
+
+            border: none;
+
+            border-radius: 22px;
+
+            padding: 12px 18px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .listen-button {
+
+            background: #eee8ff;
+
+            color: #6c4bb6;
+
+        }
+
+
+        .listen-button:hover {
+
+            background: #dfd5ff;
+
+        }
+
+
+        .remember-button {
+
+            background: #ff9fd4;
+
+            color: #35132b;
+
+        }
+
+
+        .remember-button:hover {
+
+            background: #ff82c5;
+
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-box {
+
+            background: white;
+
+            color: #30384a;
+
+            border-radius: 28px;
+
+            padding: 55px 30px;
+
+            text-align: center;
+
+        }
+
+
+        .empty-box h2 {
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .empty-box p {
+
+            color: #666;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 750px) {
+
+            .navbar {
+
+                padding: 15px 5%;
+
+                flex-direction: column;
+
+                gap: 15px;
+
+            }
+
+
+            .nav-links {
+
+                justify-content: center;
+
+                gap: 15px;
+
+            }
+
+
+            .forgot-header h1 {
+
+                font-size: 32px;
+
+            }
+
+
+            .forgot-card {
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+            }
+
+
+            .word-actions {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            Lingua<span>Quest</span>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}">
+                Journey
+            </a>
+
+
+            <a href="{{ url_for('dashboard') }}">
+                My Profile
+            </a>
+
+
+            <a href="{{ url_for('forgot_words') }}">
+                Forgot Words
+            </a>
+
+
+            <a href="{{ url_for('review_words') }}">
+                Review Words
+            </a>
+
+
+            <a href="{{ url_for('dashboard') }}">
+                Back to Profile
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         FORGOT WORDS
+    ========================= -->
+
+    <main class="forgot-container">
+
+
+        <section class="forgot-header">
+
+            <h1>
+                🧠 Forgot Words
+            </h1>
+
+
+            <p>
+                Words you may have forgotten or struggled
+                to remember. Review them whenever you
+                need a quick reminder.
+            </p>
+
+        </section>
+
+
+
+        {% if forgotten_words %}
+
+
+            {% for word in forgotten_words %}
+
+
+                <div class="forgot-card">
+
+
+                    <div class="word-info">
+
+
+                        <h2>
+                            {{ word["japanese_word"] }}
+                        </h2>
+
+
+                        <p>
+
+                            <strong>
+                                {{ word["english_meaning"] }}
+                            </strong>
+
+                        </p>
+
+
+                        {% if word["source"] %}
+
+                            <p class="word-context">
+
+                                From:
+                                {{ word["source"] }}
+
+                            </p>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <div class="word-actions">
+
+
+                        <button
+                            class="word-button listen-button"
+                            type="button"
+                            onclick="speakJapanese(
+                                {{ word['japanese_word'] | tojson }}
+                            )"
+                        >
+
+                            🔊 Listen
+
+                        </button>
+
+
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'forgot_word_remembered',
+                                word_id=word['mistake_id']
+                            ) }}"
+                        >
+
+                            <button
+                                class="word-button remember-button"
+                                type="submit"
+                            >
+
+                                ✓ I Remember
+
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-box">
+
+                <h2>
+                    🎉 Nothing to worry about!
+                </h2>
+
+
+                <p>
+
+                    You don't have any forgotten words
+                    right now.
+
+                    <br>
+
+                    Keep learning and come back here
+                    whenever you need a quick reminder.
+
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+
+    <!-- =========================
+         JAPANESE AUDIO
+    ========================= -->
+
+    <script>
+
+        function speakJapanese(text) {
+
+            if (!("speechSynthesis" in window)) {
+
+                alert(
+                    "Audio is not supported in this browser."
+                );
+
+                return;
+
+            }
+
+
+            const speech =
+                new SpeechSynthesisUtterance(text);
+
+
+            speech.lang = "ja-JP";
+
+            speech.rate = 0.75;
+
+
+            window.speechSynthesis.cancel();
+
+            window.speechSynthesis.speak(speech);
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

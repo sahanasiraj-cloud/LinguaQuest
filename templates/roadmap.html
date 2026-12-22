@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Japan Learning Roadmap | LinguaQuest</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    rgba(8, 7, 28, 0.35),
+                    rgba(15, 8, 35, 0.50)
+                ),
+
+                url("{{ url_for('static', filename='images/roadmap/japan-roadmap-bg.png') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+
+            height: 72px;
+
+            padding: 0 6%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(7, 8, 25, 0.88);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+
+            backdrop-filter: blur(14px);
+
+            position: sticky;
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+
+        .logo span {
+            color: #ff8dce;
+        }
+
+
+        .passport {
+
+            font-size: 11px;
+
+            letter-spacing: 1.5px;
+
+            color: #c0c1d1;
+        }
+
+
+        /* =========================================
+           PAGE
+        ========================================= */
+
+        .page {
+
+            width: 94%;
+
+            max-width: 1500px;
+
+            margin: auto;
+
+            padding: 45px 0 80px;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+
+            text-align: center;
+
+            margin-bottom: 38px;
+        }
+
+
+        .hero-small {
+
+            color: #f3a6d3;
+
+            font-size: 11px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 42px;
+
+            margin-bottom: 10px;
+
+            letter-spacing: -1px;
+        }
+
+
+        .hero p {
+
+            color: #c2c2d0;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           MAIN
+        ========================================= */
+
+        .main-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                300px
+                minmax(0, 1fr);
+
+            gap: 35px;
+
+            align-items: start;
+
+            width: 100%;
+        }
+
+
+        /* =========================================
+           EXPLORER CARD
+        ========================================= */
+
+        .explorer-card {
+
+            padding: 25px;
+
+            border-radius: 24px;
+
+            text-align: center;
+
+            background:
+                rgba(14, 13, 38, 0.86);
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.30);
+
+            position: sticky;
+
+            top: 95px;
+        }
+
+
+        .avatar-wrapper {
+
+            width: 155px;
+            height: 180px;
+
+            margin:
+                0 auto
+                18px;
+
+            border-radius: 20px;
+
+            display: flex;
+
+            align-items: flex-end;
+            justify-content: center;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(245, 120, 190, 0.12),
+                    rgba(136, 92, 235, 0.12)
+                );
+
+            border:
+                1px solid rgba(255, 155, 214, 0.20);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .avatar-wrapper img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            object-position: center bottom;
+        }
+
+
+        .avatar-link {
+
+            display: block;
+
+            text-decoration: none;
+
+            cursor: pointer;
+        }
+
+
+        .avatar-link:hover .avatar-wrapper {
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 10px 30px
+                rgba(255,141,206,0.25);
+        }
+
+
+        .explorer-card h2 {
+
+            font-size: 21px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .explorer-label {
+
+            color: #ef9dca;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .explorer-info {
+
+            padding-top: 18px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.08);
+
+            text-align: left;
+        }
+
+
+        .info-label {
+
+            color: #77798d;
+
+            font-size: 9px;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .current-level {
+
+            color: #f5c3df;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           GAME MAP
+        ========================================= */
+
+        .game-map {
+
+            position: relative;
+
+            width: 100%;
+
+            min-width: 0;
+
+            min-height: 840px;
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            padding: 55px 50px;
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    rgba(11, 11, 34, 0.82),
+                    rgba(25, 15, 46, 0.78)
+                );
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+
+            backdrop-filter: blur(12px);
+
+            box-shadow:
+                0 25px 70px rgba(0,0,0,0.28);
+        }
+
+
+        /* =========================================
+           ROAD
+        ========================================= */
+
+        .road-line {
+
+            position: absolute;
+
+            top: 80px;
+            bottom: 80px;
+
+            left: 50%;
+
+            width: 4px;
+
+            transform:
+                translateX(-50%);
+
+            border-radius: 20px;
+
+            background:
+
+                linear-gradient(
+                    to bottom,
+                    rgba(239,111,183,0.75),
+                    rgba(155,105,232,0.38),
+                    rgba(255,255,255,0.12)
+                );
+
+            box-shadow:
+                0 0 22px
+                rgba(226,103,190,0.18);
+        }
+
+
+        /* =========================================
+           STAGE
+        ========================================= */
+
+        .stage {
+
+            position: relative;
+
+            min-height: 145px;
+
+            display: flex;
+
+            align-items: center;
+
+            margin-bottom: 14px;
+
+            z-index: 2;
+
+            width: 100%;
+        }
+
+
+        .stage-left {
+
+            justify-content: flex-start;
+
+            padding-right: 8%;
+        }
+
+
+        .stage-right {
+
+            justify-content: flex-end;
+
+            padding-left: 8%;
+        }
+
+
+        /* =========================================
+           NODE
+        ========================================= */
+
+        .node {
+
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            z-index: 10;
+
+            border:
+                4px solid #17172d;
+
+            background: #36364b;
+
+            color: #9697a8;
+
+            box-shadow:
+                0 0 0 2px
+                rgba(255,255,255,0.08);
+        }
+
+
+        .node.current {
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f376ba,
+                    #ae68f4
+                );
+
+            box-shadow:
+                0 0 0 5px
+                rgba(239,111,183,0.10),
+                0 0 30px
+                rgba(239,111,183,0.55);
+
+            animation:
+                currentPulse
+                2s infinite;
+        }
+
+
+        .node.completed {
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ce6db2,
+                    #8f63dc
+                );
+        }
+
+
+        @keyframes currentPulse {
+
+            0%,
+            100% {
+
+                box-shadow:
+                    0 0 0 5px
+                    rgba(239,111,183,0.10),
+                    0 0 22px
+                    rgba(239,111,183,0.40);
+            }
+
+            50% {
+
+                box-shadow:
+                    0 0 0 10px
+                    rgba(239,111,183,0.04),
+                    0 0 36px
+                    rgba(239,111,183,0.70);
+            }
+        }
+
+
+        /* =========================================
+           LEVEL CARDS
+        ========================================= */
+
+        .level-card {
+
+            width: 46%;
+
+            min-width: 250px;
+
+            padding: 21px 22px;
+
+            border-radius: 18px;
+
+            position: relative;
+
+            background:
+                rgba(20, 19, 45, 0.90);
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+
+            box-shadow:
+                0 14px 35px rgba(0,0,0,0.22);
+        }
+
+
+        .level-card.current {
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    rgba(191,70,158,0.96),
+                    rgba(107,63,180,0.96)
+                );
+
+            border:
+                1px solid rgba(255,180,223,0.40);
+
+            box-shadow:
+                0 18px 45px
+                rgba(204,76,176,0.30);
+        }
+
+
+        .level-card.completed {
+
+            border:
+                1px solid rgba(255,141,206,0.30);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(77,43,91,0.94),
+                    rgba(47,36,85,0.94)
+                );
+        }
+
+
+        .level-number {
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+
+            color: #a6a7b8;
+
+            margin-bottom: 7px;
+        }
+
+
+        .current .level-number {
+            color: #ffd8ed;
+        }
+
+
+        .level-card h3 {
+
+            font-size: 19px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .level-card p {
+
+            color: #9fa0b1;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+
+        .level-card.current p {
+            color: #eee1eb;
+        }
+
+
+        /* =========================================
+           STATUS
+        ========================================= */
+
+        .status {
+
+            display: inline-block;
+
+            margin-top: 12px;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 8px;
+
+            letter-spacing: 1.5px;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            color: #8d8e9e;
+        }
+
+
+        .status.current-status {
+
+            color: white;
+
+            background:
+                rgba(255,255,255,0.14);
+        }
+
+
+        .status.completed-status {
+
+            color: #ffd9ee;
+
+            background:
+                rgba(255,141,206,0.12);
+
+            border:
+                1px solid rgba(255,141,206,0.20);
+        }
+
+
+        /* =========================================
+           START LEVEL BUTTON
+        ========================================= */
+
+        .start-button {
+
+            display: inline-block;
+
+            margin-top: 14px;
+
+            padding: 11px 20px;
+
+            border-radius: 25px;
+
+            color: #31152b;
+
+            background: white;
+
+            text-decoration: none;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.8px;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .start-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 25px
+                rgba(255,255,255,0.20);
+        }
+
+
+        /* =========================================
+           LOCK
+        ========================================= */
+
+        .lock {
+
+            position: absolute;
+
+            top: 17px;
+            right: 18px;
+
+            font-size: 13px;
+
+            opacity: 0.55;
+        }
+
+
+        /* =========================================
+           FINAL
+        ========================================= */
+
+        .final-card {
+
+            border:
+                1px solid
+                rgba(231,164,211,0.18);
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    rgba(32,22,53,0.94),
+                    rgba(17,17,40,0.94)
+                );
+        }
+
+
+        .final-label {
+
+            color: #c78eb7;
+
+            font-size: 8px;
+
+            letter-spacing: 1.5px;
+
+            margin-top: 9px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media(max-width: 1000px) {
+
+            .page {
+                width: 92%;
+            }
+
+            .main-grid {
+
+                grid-template-columns:
+                    240px
+                    minmax(0, 1fr);
+
+                gap: 22px;
+            }
+
+            .game-map {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+
+            .level-card {
+                width: 48%;
+            }
+        }
+
+
+        @media(max-width: 850px) {
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .explorer-card {
+                position: relative;
+                top: auto;
+            }
+
+            .avatar-wrapper {
+                width: 130px;
+                height: 150px;
+            }
+
+            .game-map {
+                width: 100%;
+            }
+        }
+
+
+        @media(max-width: 650px) {
+
+            .passport {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .game-map {
+
+                padding:
+                    35px 20px;
+
+                min-height: auto;
+            }
+
+            .road-line {
+
+                left: 24px;
+
+                top: 60px;
+                bottom: 60px;
+            }
+
+            .stage,
+            .stage-left,
+            .stage-right {
+
+                justify-content: flex-start;
+
+                padding-left: 55px;
+
+                padding-right: 0;
+
+                min-height: 165px;
+            }
+
+            .node {
+                left: 24px;
+            }
+
+            .level-card {
+
+                width: 100%;
+
+                min-width: 0;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        Lingua<span>Quest</span>
+    </div>
+
+
+    <div class="passport">
+
+        POLYGLOT PASSPORT
+        •
+        {{ passport_id }}
+
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+
+    <section class="hero">
+
+        <div class="hero-small">
+            🇯🇵 JAPAN • BEGINNER JAPANESE
+        </div>
+
+        <h1>
+            Your Japanese Learning Journey
+        </h1>
+
+        <p>
+            Complete each level to unlock
+            the next checkpoint.
+        </p>
+
+    </section>
+
+
+    <div class="main-grid">
+
+
+        <!-- EXPLORER -->
+
+        <aside class="explorer-card">
+
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="avatar-link"
+            >
+
+                <div class="avatar-wrapper">
+
+
+                    {% if avatar == "nova" %}
+
+                        <img
+                            src="{{ url_for('static', filename='images/avatars/nova.png') }}"
+                            alt="Nova"
+                        >
+
+
+                    {% elif avatar == "atlas" %}
+
+                        <img
+                            src="{{ url_for('static', filename='images/avatars/atlas.png') }}"
+                            alt="Atlas"
+                        >
+
+
+                    {% else %}
+
+                        <div style="
+                            padding: 30px;
+                            color: #aaa;
+                            font-size: 12px;
+                        ">
+                            Explorer
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </a>
+
+
+            <h2>
+                {{ name }}
+            </h2>
+
+
+            <div class="explorer-label">
+                YOUR EXPLORER
+            </div>
+
+
+            <div class="explorer-info">
+
+                <div class="info-label">
+                    CURRENT LEVEL
+                </div>
+
+
+                <div class="current-level">
+
+                    {% if level4_completed %}
+
+                        Final Checkpoint
+
+                    {% elif level3_completed %}
+
+                        Level 4 • Getting Around
+
+                    {% elif level2_completed %}
+
+                        Level 3 • Shopping & Numbers
+
+                    {% elif level1_completed %}
+
+                        Level 2 • Everyday Requests
+
+                    {% else %}
+
+                        Level 1 • First Words
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- ROADMAP -->
+
+        <section class="game-map">
+
+            <div class="road-line"></div>
+
+
+
+            <!-- =================================
+                 LEVEL 1
+            ================================== -->
+
+            <div class="stage stage-left">
+
+
+                <div class="node
+                    {% if level1_completed %}
+                        completed
+                    {% else %}
+                        current
+                    {% endif %}
+                ">
+
+                    {% if level1_completed %}
+                        ✓
+                    {% else %}
+                        1
+                    {% endif %}
+
+                </div>
+
+
+                <div class="level-card
+                    {% if level1_completed %}
+                        completed
+                    {% else %}
+                        current
+                    {% endif %}
+                ">
+
+
+                    <div class="level-number">
+                        LEVEL 01
+                    </div>
+
+
+                    <h3>
+                        First Words
+                    </h3>
+
+
+                    <p>
+                        Greetings and polite Japanese
+                        expressions for your first
+                        conversations.
+                    </p>
+
+
+                    {% if level1_completed %}
+
+                        <div class="status completed-status">
+                            ✓ COMPLETED
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/level/1"
+                            class="start-button"
+                        >
+                            REVIEW LEVEL →
+                        </a>
+
+
+                    {% else %}
+
+                        <div class="status current-status">
+                            CURRENT
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/level/1"
+                            class="start-button"
+                        >
+                            START LEVEL →
+                        </a>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 LEVEL 2
+            ================================== -->
+
+            <div class="stage stage-right">
+
+
+                <div class="node
+                    {% if level2_completed %}
+                        completed
+                    {% elif level2_unlocked %}
+                        current
+                    {% endif %}
+                ">
+
+                    {% if level2_completed %}
+
+                        ✓
+
+                    {% elif level2_unlocked %}
+
+                        2
+
+                    {% else %}
+
+                        🔒
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="level-card
+                    {% if level2_completed %}
+                        completed
+                    {% elif level2_unlocked %}
+                        current
+                    {% endif %}
+                ">
+
+
+                    {% if not level2_unlocked %}
+
+                        <div class="lock">
+                            🔒
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="level-number">
+                        LEVEL 02
+                    </div>
+
+
+                    <h3>
+                        Everyday Requests
+                    </h3>
+
+
+                    <p>
+                        Learn simple requests for
+                        food, water and everyday
+                        situations.
+                    </p>
+
+
+                    {% if level2_completed %}
+
+                        <div class="status completed-status">
+                            ✓ COMPLETED
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/level/2"
+                            class="start-button"
+                        >
+                            REVIEW LEVEL →
+                        </a>
+
+
+                    {% elif level2_unlocked %}
+
+                        <div class="status current-status">
+                            CURRENT
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/level/2"
+                            class="start-button"
+                        >
+                            START LEVEL →
+                        </a>
+
+
+                    {% else %}
+
+                        <div class="status">
+                            LOCKED
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 LEVEL 3
+            ================================== -->
+
+            <div class="stage stage-left">
+
+
+                <div class="node
+                    {% if level3_completed %}
+                        completed
+                    {% elif level3_unlocked %}
+                        current
+                    {% endif %}
+                ">
+
+                    {% if level3_completed %}
+
+                        ✓
+
+                    {% elif level3_unlocked %}
+
+                        3
+
+                    {% else %}
+
+                        🔒
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="level-card
+                    {% if level3_completed %}
+                        completed
+                    {% elif level3_unlocked %}
+                        current
+                    {% endif %}
+                ">
+
+
+                    {% if not level3_unlocked %}
+
+                        <div class="lock">
+                            🔒
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="level-number">
+                        LEVEL 03
+                    </div>
+
+
+                    <h3>
+                        Shopping & Numbers
+                    </h3>
+
+
+                    <p>
+                        Understand numbers,
+                        prices and simple phrases
+                        used while shopping.
+                    </p>
+
+
+                    {% if level3_completed %}
+
+                        <div class="status completed-status">
+                            ✓ COMPLETED
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/level/3"
+                            class="start-button"
+                        >
+                            REVIEW LEVEL →
+                        </a>
+
+
+                    {% elif level3_unlocked %}
+
+                        <div class="status current-status">
+                            CURRENT
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/level/3"
+                            class="start-button"
+                        >
+                            START LEVEL →
+                        </a>
+
+
+                    {% else %}
+
+                        <div class="status">
+                            LOCKED
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 LEVEL 4
+            ================================== -->
+
+            <div class="stage stage-right">
+
+
+                <div class="node
+                    {% if level4_completed %}
+                        completed
+                    {% elif level4_unlocked %}
+                        current
+                    {% endif %}
+                ">
+
+                    {% if level4_completed %}
+
+                        ✓
+
+                    {% elif level4_unlocked %}
+
+                        4
+
+                    {% else %}
+
+                        🔒
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="level-card
+                    {% if level4_completed %}
+                        completed
+                    {% elif level4_unlocked %}
+                        current
+                    {% endif %}
+                ">
+
+
+                    {% if not level4_unlocked %}
+
+                        <div class="lock">
+                            🔒
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="level-number">
+                        LEVEL 04
+                    </div>
+
+
+                    <h3>
+                        Getting Around
+                    </h3>
+
+
+                    <p>
+                        Learn useful Japanese for
+                        stations, trains and
+                        asking for directions.
+                    </p>
+
+
+                    {% if level4_completed %}
+
+                        <div class="status completed-status">
+                            ✓ COMPLETED
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/level/4"
+                            class="start-button"
+                        >
+                            REVIEW LEVEL →
+                        </a>
+
+
+                    {% elif level4_unlocked %}
+
+                        <div class="status current-status">
+                            CURRENT
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/level/4"
+                            class="start-button"
+                        >
+                            START LEVEL →
+                        </a>
+
+
+                    {% else %}
+
+                        <div class="status">
+                            LOCKED
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 FINAL CHECKPOINT
+            ================================== -->
+
+            <div class="stage stage-left">
+
+
+                <div class="node
+                    {% if final_unlocked %}
+                        current
+                    {% endif %}
+                ">
+
+                    {% if final_unlocked %}
+                        ★
+                    {% else %}
+                        🔒
+                    {% endif %}
+
+                </div>
+
+
+                <div class="level-card final-card
+                    {% if final_unlocked %}
+                        current
+                    {% endif %}
+                ">
+
+
+                    {% if not final_unlocked %}
+
+                        <div class="lock">
+                            🔒
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="level-number">
+                        FINAL
+                    </div>
+
+
+                    <h3>
+                        Language Checkpoint
+                    </h3>
+
+
+                    <p>
+                        Test what you learned across
+                        all four beginner Japanese
+                        levels.
+                    </p>
+
+
+                    {% if final_unlocked %}
+
+                        <div class="final-label">
+                            ALL LEVELS COMPLETE
+                        </div>
+
+                        <div class="status current-status">
+                            UNLOCKED
+                        </div>
+
+                        <br>
+
+                        <a
+                            href="/japan/final"
+                            class="start-button"
+                        >
+                            START CHECKPOINT →
+                        </a>
+
+
+                    {% else %}
+
+                        <div class="final-label">
+                            COMPLETE ALL LEVELS TO UNLOCK
+                        </div>
+
+                        <div class="status">
+                            LOCKED
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

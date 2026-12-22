@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Final Japan Checkpoint | LinguaQuest</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at top, #49345b, #171329 50%, #090817);
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    height: 70px;
+    padding: 0 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(8,8,24,0.92);
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #ff8dce;
+}
+
+.passport {
+    color: #bbbccd;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.page {
+    width: 90%;
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 50px 0 90px;
+}
+
+.heading {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #f3a2d1;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+.heading h1 {
+    font-size: 42px;
+
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #aaa7b9;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   JOURNEY TRACKER
+========================= */
+
+.journey {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 35px 0;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+}
+
+.journey-step {
+    flex: 1;
+
+    text-align: center;
+
+    color: #6e6b7d;
+
+    font-size: 11px;
+
+    transition: 0.3s;
+}
+
+.journey-icon {
+    display: block;
+
+    font-size: 25px;
+
+    margin-bottom: 7px;
+}
+
+.journey-step.active {
+    color: #ff9dd4;
+
+    transform: scale(1.06);
+}
+
+.journey-step.done {
+    color: #73dca8;
+}
+
+
+/* =========================
+   SCENE CARD
+========================= */
+
+.scene-card {
+    padding: 36px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(20,19,45,0.95);
+
+    border:
+        1px solid rgba(255,255,255,0.10);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.25);
+}
+
+.scene-label {
+    color: #ef9dca;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.scene-title {
+    font-size: 27px;
+
+    margin-bottom: 10px;
+}
+
+.scene-story {
+    color: #aaa7b9;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================
+   LISTEN BUTTON
+========================= */
+
+.listen-button {
+    display: none;
+
+    margin-bottom: 20px;
+
+    padding: 10px 18px;
+
+    border-radius: 22px;
+
+    border:
+        1px solid rgba(255,141,206,0.3);
+
+    background:
+        rgba(255,141,206,0.10);
+
+    color: #ffb4dc;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.listen-button:hover {
+    background:
+        rgba(255,141,206,0.18);
+}
+
+
+/* =========================
+   QUESTION
+========================= */
+
+.question {
+    font-size: 21px;
+
+    line-height: 1.5;
+
+    margin-bottom: 23px;
+}
+
+.options {
+    display: grid;
+
+    gap: 12px;
+}
+
+.option {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    text-align: left;
+
+    border-radius: 14px;
+
+    border:
+        1px solid rgba(255,255,255,0.09);
+
+    background:
+        rgba(255,255,255,0.05);
+
+    color: #ddd9e5;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.option:hover {
+    transform: translateY(-2px);
+
+    border-color: #e58ac1;
+}
+
+.correct {
+    border-color: #67dca1 !important;
+
+    background:
+        rgba(80,190,130,0.16) !important;
+}
+
+.wrong {
+    border-color: #ff738f !important;
+
+    background:
+        rgba(220,70,100,0.15) !important;
+}
+
+
+/* =========================
+   FEEDBACK
+========================= */
+
+.feedback {
+    min-height: 25px;
+
+    margin-top: 18px;
+
+    color: #d9b8ce;
+
+    font-size: 13px;
+}
+
+.next-button {
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 13px 27px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: white;
+    color: #31162b;
+
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+#resultArea {
+    display: none;
+
+    text-align: center;
+
+    padding: 45px 30px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(53,29,70,0.96),
+            rgba(17,16,42,0.97)
+        );
+
+    border:
+        1px solid rgba(255,174,221,0.25);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.35);
+}
+
+.flag {
+    font-size: 65px;
+
+    margin-bottom: 15px;
+}
+
+.complete-small {
+    color: #f1a1cf;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin-bottom: 10px;
+}
+
+#resultArea h2 {
+    font-size: 36px;
+
+    margin-bottom: 8px;
+}
+
+.congratulations {
+    color: #c6c1d0;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   SCORE
+========================= */
+
+.score-box {
+    width: 180px;
+
+    margin: 20px auto 30px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.06);
+
+    border:
+        1px solid rgba(255,255,255,0.09);
+}
+
+.score-label {
+    color: #aaa7b9;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.score-number {
+    font-size: 32px;
+    font-weight: 800;
+
+    color: #ffadd9;
+}
+
+
+/* =========================
+   PASSPORT
+========================= */
+
+.passport-card {
+    position: relative;
+
+    max-width: 470px;
+
+    margin: 30px auto;
+
+    padding: 32px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4ead8,
+            #dfceb2
+        );
+
+    color: #382c28;
+
+    overflow: hidden;
+}
+
+.passport-top {
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+.passport-country {
+    font-size: 31px;
+    font-weight: 800;
+
+    margin-bottom: 8px;
+}
+
+.passport-name {
+    font-size: 13px;
+
+    opacity: 0.7;
+}
+
+.stamp {
+    width: 145px;
+    height: 145px;
+
+    margin: 25px auto 5px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border: 5px double #a73a3a;
+    border-radius: 50%;
+
+    color: #a73a3a;
+
+    font-weight: 900;
+    font-size: 14px;
+
+    transform:
+        rotate(-12deg)
+        scale(4);
+
+    opacity: 0;
+
+    animation:
+        stampDrop 0.55s
+        0.6s forwards;
+}
+
+@keyframes stampDrop {
+
+    0% {
+        transform:
+            rotate(-12deg)
+            scale(4);
+
+        opacity: 0;
+    }
+
+    70% {
+        transform:
+            rotate(-12deg)
+            scale(0.9);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            rotate(-12deg)
+            scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.roadmap-button {
+    display: inline-block;
+
+    padding: 15px 30px;
+
+    margin-top: 10px;
+
+    border-radius: 30px;
+
+    background: white;
+    color: #32162c;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+#confetti-container {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+
+    width: 10px;
+    height: 15px;
+
+    top: -20px;
+
+    animation:
+        fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+
+    0% {
+        transform:
+            translateY(-20px)
+            rotate(0deg);
+    }
+
+    100% {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+    }
+}
+
+
+@media(max-width: 650px) {
+
+    .heading h1 {
+        font-size: 33px;
+    }
+
+    .scene-card {
+        padding: 25px;
+    }
+
+    .journey {
+        padding: 14px 5px;
+    }
+
+    .journey-step {
+        font-size: 8px;
+    }
+
+    .passport {
+        display: none;
+    }
+}
+/* ==================================================
+   BIG FINAL PASSPORT CEREMONY
+================================================== */
+
+#resultArea {
+    display: none;
+    text-align: center;
+    padding: 30px 0 70px;
+}
+
+
+/* FINAL MESSAGE */
+
+.final-message {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.final-message.show {
+    animation: finalMessageAppear 0.7s forwards;
+}
+
+@keyframes finalMessageAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.final-message h2 {
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.final-message p {
+    color: #aaa7b9;
+}
+
+
+/* ==================================================
+   PASSPORT
+================================================== */
+
+.passport-ceremony {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+    perspective: 1200px;
+}
+
+.passport-book {
+    position: relative;
+
+    width: 520px;
+    min-height: 590px;
+
+    padding: 45px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f8efd9,
+            #dfc9a4
+        );
+
+    color: #372922;
+
+    border: 8px solid #6f2939;
+
+    box-shadow:
+        0 35px 80px
+        rgba(0, 0, 0, 0.5);
+
+    opacity: 0;
+
+    transform:
+        translateY(100px)
+        rotateX(12deg);
+}
+
+
+/* INNER PASSPORT BORDER */
+
+.passport-book::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 14px;
+
+    border:
+        2px solid
+        rgba(111, 41, 57, 0.25);
+
+    border-radius: 13px;
+
+    pointer-events: none;
+}
+
+
+/* PASSPORT RISE */
+
+.passport-book.show {
+    opacity: 1 !important;
+
+    transform:
+        translateY(0)
+        rotateX(0deg);
+
+    animation:
+        passportRise
+        0.9s
+        cubic-bezier(.2,.8,.2,1)
+        forwards;
+}
+@keyframes passportRise {
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            rotateX(0deg);
+    }
+
+}
+
+
+/* PASSPORT TEXT */
+
+.passport-header {
+    font-size: 13px;
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    color: #6f2939;
+}
+
+.passport-subtitle {
+    margin-top: 6px;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #8b6b60;
+}
+
+.passport-symbol {
+    margin: 22px 0 8px;
+
+    font-size: 34px;
+
+    color: #8d3b4c;
+}
+
+.passport-country {
+    font-size: 38px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+.passport-divider {
+    width: 70%;
+    height: 1px;
+
+    margin: 22px auto;
+
+    background:
+        rgba(70,40,30,0.25);
+}
+
+
+/* TRAVELLER INFORMATION */
+
+.traveller-info {
+    width: 75%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+
+    text-align: left;
+
+    font-size: 11px;
+}
+
+.traveller-info span {
+    color: #8a7468;
+
+    letter-spacing: 1px;
+}
+
+.traveller-info strong {
+    text-align: right;
+
+    color: #382923;
+}
+
+
+/* ==================================================
+   HUGE JAPAN STAMP
+================================================== */
+
+.final-stamp {
+    position: absolute;
+
+    width: 270px;
+    height: 270px;
+
+    left: 50%;
+    top: 48%;
+
+    margin-left: -135px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    border:
+        9px double #a02d35;
+
+    border-radius: 50%;
+
+    color: #a02d35;
+
+    font-weight: 900;
+
+    opacity: 0;
+
+    transform:
+        translateY(-650px)
+        rotate(-25deg)
+        scale(2.5);
+
+    z-index: 10;
+}
+
+
+/* INNER STAMP CIRCLE */
+
+.final-stamp::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+        3px dashed #a02d35;
+
+    border-radius: 50%;
+
+    opacity: 0.8;
+}
+
+
+/* STAMP SLAM */
+
+.final-stamp.slam {
+    animation:
+        stampSlam
+        0.55s
+        cubic-bezier(.15,.9,.25,1.25)
+        forwards;
+}
+
+@keyframes stampSlam {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(-650px)
+            rotate(-25deg)
+            scale(2.5);
+    }
+
+    65% {
+        opacity: 1;
+
+        transform:
+            translateY(15px)
+            rotate(-12deg)
+            scale(0.88);
+    }
+
+    82% {
+        transform:
+            translateY(-5px)
+            rotate(-12deg)
+            scale(1.08);
+    }
+
+    100% {
+        opacity: 0.9;
+
+        transform:
+            translateY(0)
+            rotate(-12deg)
+            scale(1);
+    }
+
+}
+
+
+/* STAMP TEXT */
+
+.stamp-flag {
+    font-size: 35px;
+}
+
+.stamp-country {
+    font-size: 31px;
+
+    letter-spacing: 5px;
+
+    border-bottom:
+        3px solid #a02d35;
+
+    padding-bottom: 4px;
+}
+
+.stamp-line {
+    margin-top: 7px;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+.stamp-complete {
+    margin-top: 3px;
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+}
+
+.stamp-check {
+    font-size: 32px;
+
+    line-height: 32px;
+}
+
+.stamp-year {
+    font-size: 10px;
+
+    letter-spacing: 4px;
+}
+
+
+/* ==================================================
+   PASSPORT SHAKE WHEN STAMP HITS
+================================================== */
+
+.passport-book.impact {
+    opacity: 1 !important;
+
+    animation:
+        passportImpact
+        0.35s ease;
+
+    animation-fill-mode: forwards;
+}
+@keyframes passportImpact {
+
+    0% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(-7px, 3px);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translate(7px, -3px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate(-4px, 2px);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(4px, -1px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+/* ==================================================
+   FINAL DETAILS
+================================================== */
+
+.final-details {
+    opacity: 0;
+
+    transform:
+        translateY(25px);
+
+    margin-top: 35px;
+
+    pointer-events: none;
+}
+
+.final-details.show {
+    animation:
+        finalDetailsReveal
+        0.8s forwards;
+
+    pointer-events: auto;
+}
+
+@keyframes finalDetailsReveal {
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+.celebration-title {
+    font-size: 28px;
+    font-weight: 900;
+
+    margin-bottom: 10px;
+}
+
+.final-details p {
+    max-width: 500px;
+
+    margin:
+        0 auto
+        20px;
+
+    color: #aaa7b9;
+
+    line-height: 1.7;
+}
+
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .passport-book {
+        width: 95%;
+
+        min-height: 540px;
+
+        padding: 35px 20px;
+    }
+
+    .final-stamp {
+        width: 220px;
+        height: 220px;
+
+        margin-left: -110px;
+    }
+
+    .passport-country {
+        font-size: 30px;
+    }
+
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+<div id="confetti-container"></div>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        Lingua<span>Quest</span>
+    </div>
+
+    <div class="passport">
+        POLYGLOT PASSPORT • {{ passport_id }}
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+
+<section
+    class="heading"
+    id="heading"
+>
+
+    <div class="tag">
+        FINAL LANGUAGE CHECKPOINT
+    </div>
+
+    <h1>
+        One Final Day in Japan 🇯🇵
+    </h1>
+
+    <p>
+        Four situations. Four skills.
+        Use everything you learned during
+        your Japanese journey.
+    </p>
+
+</section>
+
+
+<!-- JOURNEY TRACKER -->
+
+<div
+    class="journey"
+    id="journeyTracker"
+>
+
+    <div
+        class="journey-step active"
+        id="step0"
+    >
+        <span class="journey-icon">
+            👋
+        </span>
+
+        MEET
+    </div>
+
+
+    <div
+        class="journey-step"
+        id="step1"
+    >
+        <span class="journey-icon">
+            🍜
+        </span>
+
+        CAFÉ
+    </div>
+
+
+    <div
+        class="journey-step"
+        id="step2"
+    >
+        <span class="journey-icon">
+            🛍️
+        </span>
+
+        SHOP
+    </div>
+
+
+    <div
+        class="journey-step"
+        id="step3"
+    >
+        <span class="journey-icon">
+            🚆
+        </span>
+
+        STATION
+    </div>
+
+
+    <div
+        class="journey-step"
+        id="step4"
+    >
+        <span class="journey-icon">
+            🏆
+        </span>
+
+        FINISH
+    </div>
+
+</div>
+
+
+<!-- CHECKPOINT -->
+
+<section
+    class="scene-card"
+    id="questionArea"
+>
+
+    <div
+        class="scene-label"
+        id="sceneLabel"
+    ></div>
+
+    <div
+        class="scene-title"
+        id="sceneTitle"
+    ></div>
+
+    <div
+        class="scene-story"
+        id="sceneStory"
+    ></div>
+
+
+    <button
+        class="listen-button"
+        id="listenButton"
+        onclick="playListening()"
+    >
+        🔊 LISTEN
+    </button>
+
+
+    <div
+        class="question"
+        id="question"
+    ></div>
+
+
+    <div
+        class="options"
+        id="options"
+    ></div>
+
+
+    <div
+        class="feedback"
+        id="feedback"
+    ></div>
+
+
+    <button
+        class="next-button"
+        id="nextButton"
+        onclick="nextScene()"
+    >
+        CONTINUE JOURNEY →
+    </button>
+
+</section>
+<!-- =========================================
+     FINAL PASSPORT CEREMONY
+========================================= -->
+
+<section id="resultArea">
+
+    <!-- FINAL MESSAGE -->
+
+    <div class="final-message" id="finalMessage">
+
+        <div class="complete-small">
+            FINAL CHECKPOINT COMPLETE
+        </div>
+
+        <h2>
+            Your Journey Is Complete
+        </h2>
+
+        <p>
+            Your Japan passport is ready for its final stamp.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================
+         PASSPORT
+    ====================================== -->
+
+    <div class="passport-ceremony">
+
+        <div class="passport-book" id="passportBook">
+
+
+            <!-- PASSPORT HEADER -->
+
+            <div class="passport-header">
+                LINGUAQUEST
+            </div>
+
+            <div class="passport-subtitle">
+                POLYGLOT PASSPORT
+            </div>
+
+
+            <div class="passport-symbol">
+                ✦
+            </div>
+
+
+            <!-- COUNTRY -->
+
+            <div class="passport-country">
+                JAPAN 🇯🇵
+            </div>
+
+
+            <div class="passport-divider"></div>
+
+
+            <!-- TRAVELLER INFORMATION -->
+
+            <div class="traveller-info">
+
+                <span>
+                    TRAVELLER
+                </span>
+
+                <strong>
+                    {{ name }}
+                </strong>
+
+
+                <span>
+                    PASSPORT ID
+                </span>
+
+                <strong>
+                    {{ passport_id }}
+                </strong>
+
+            </div>
+
+
+            <!-- =====================================
+                 HUGE FINAL JAPAN STAMP
+            ====================================== -->
+
+            <div
+                class="final-stamp"
+                id="finalStamp"
+            >
+
+                <div class="stamp-flag">
+                    🇯🇵
+                </div>
+
+
+                <div class="stamp-country">
+                    JAPAN
+                </div>
+
+
+                <div class="stamp-line">
+                    LINGUAQUEST
+                </div>
+
+
+                <div class="stamp-complete">
+                    JOURNEY COMPLETE
+                </div>
+
+
+                <div class="stamp-check">
+                    ✓
+                </div>
+
+
+                <div class="stamp-year">
+                    2026
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         FINAL COMPLETION DETAILS
+    ====================================== -->
+
+    <div
+        class="final-details"
+        id="finalDetails"
+    >
+
+        <div class="celebration-title">
+            🇯🇵 JAPAN COMPLETED!
+        </div>
+
+
+        <p>
+            Congratulations, {{ name }}!
+            Your first LinguaQuest destination
+            has officially been stamped.
+        </p>
+
+
+        <!-- FINAL SCORE -->
+
+        <div class="score-box">
+
+            <div class="score-label">
+                FINAL CHECKPOINT SCORE
+            </div>
+
+
+            <div
+                class="score-number"
+                id="scoreText"
+            >
+                0 / 4
+            </div>
+
+        </div>
+
+
+        <!-- RETURN BUTTON -->
+
+        <a
+            href="/japan/roadmap"
+            class="roadmap-button"
+        >
+            VIEW MY JOURNEY →
+        </a>
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+<script>
+
+
+/* ================================
+   FINAL SCENES
+================================ */
+
+const scenes = [
+
+    {
+        label:
+            "SCENE 01 • MEET A LOCAL",
+
+        title:
+            "Your morning begins 👋",
+
+        story:
+            "You meet someone before starting your day in Japan.",
+
+        question:
+            "Which phrase can you use as a polite greeting?",
+
+        options: [
+            "Konnichiwa",
+            "Takai desu",
+            "Migi",
+            "Ikura desu ka?"
+        ],
+
+        correct: 0,
+
+        answer:
+            "Correct! Konnichiwa is a common greeting."
+    },
+
+
+    {
+        label:
+            "SCENE 02 • CAFÉ",
+
+        title:
+            "Time to order 🍜",
+
+        story:
+            "You enter a café and want to politely request something.",
+
+        question:
+            "Which phrase is useful when asking for something politely?",
+
+        options: [
+            "Hidari",
+            "Onegaishimasu",
+            "Takai desu",
+            "Massugu"
+        ],
+
+        correct: 1,
+
+        answer:
+            "Correct! Onegaishimasu is useful when making a polite request."
+    },
+
+
+    {
+        label:
+            "SCENE 03 • SOUVENIR SHOP",
+
+        title:
+            "Buy a souvenir 🛍️",
+
+        story:
+            "You find a souvenir that you like.",
+
+        question:
+            "How do you ask 'How much is this?'",
+
+        options: [
+            "Eki wa doko desu ka?",
+            "Kore wa ikura desu ka?",
+            "Sumimasen",
+            "Migi desu"
+        ],
+
+        correct: 1,
+
+        answer:
+            "Correct! Kore wa ikura desu ka? means 'How much is this?'"
+    },
+
+
+    {
+        label:
+            "SCENE 04 • TRAIN STATION",
+
+        title:
+            "Find your train 🚆",
+
+        story:
+            "A local gives you a direction in Japanese. Listen carefully.",
+
+        question:
+            "Which direction did the person tell you to go?",
+
+        options: [
+            "Left",
+            "Right",
+            "Straight",
+            "Go back"
+        ],
+
+        correct: 1,
+
+        answer:
+            "Correct! Migi means right.",
+
+        audio:
+            "右"
+    }
+
+];
+
+
+let currentScene = 0;
+let score = 0;
+let answered = false;
+
+
+/* ================================
+   LOAD SCENE
+================================ */
+
+function loadScene() {
+
+    answered = false;
+
+    const scene =
+        scenes[currentScene];
+
+
+    updateJourney();
+
+
+    document.getElementById(
+        "sceneLabel"
+    ).textContent =
+        scene.label;
+
+
+    document.getElementById(
+        "sceneTitle"
+    ).textContent =
+        scene.title;
+
+
+    document.getElementById(
+        "sceneStory"
+    ).textContent =
+        scene.story;
+
+
+    document.getElementById(
+        "question"
+    ).textContent =
+        scene.question;
+
+
+    document.getElementById(
+        "feedback"
+    ).textContent = "";
+
+
+    document.getElementById(
+        "nextButton"
+    ).style.display =
+        "none";
+
+
+    const listenButton =
+        document.getElementById(
+            "listenButton"
+        );
+
+
+    if (scene.audio) {
+
+        listenButton.style.display =
+            "inline-block";
+
+    }
+
+    else {
+
+        listenButton.style.display =
+            "none";
+
+    }
+
+
+    const options =
+        document.getElementById(
+            "options"
+        );
+
+
+    options.innerHTML = "";
+
+
+    scene.options.forEach(
+        function(option, index) {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "option";
+
+
+            button.textContent =
+                option;
+
+
+            button.onclick =
+                function() {
+
+                    checkAnswer(
+                        index,
+                        button
+                    );
+
+                };
+
+
+            options.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+/* ================================
+   ANSWER
+================================ */
+
+function checkAnswer(
+    selected,
+    selectedButton
+) {
+
+    if (answered) {
+        return;
+    }
+
+
+    answered = true;
+
+
+    const scene =
+        scenes[currentScene];
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".option"
+        );
+
+
+    buttons.forEach(
+        function(button) {
+
+            button.disabled = true;
+
+        }
+    );
+
+
+    if (
+        selected ===
+        scene.correct
+    ) {
+
+        score++;
+
+
+        selectedButton.classList.add(
+            "correct"
+        );
+
+
+        document.getElementById(
+            "feedback"
+        ).textContent =
+            scene.answer;
+
+    }
+    else {
+
+        selectedButton.classList.add(
+            "wrong"
+        );
+        saveMistake(
+    getCorrectJapanese(currentScene),
+    getCorrectMeaning(currentScene),
+    "Final Checkpoint"
+);
+        buttons[
+            scene.correct
+        ].classList.add(
+            "correct"
+        );
+
+
+        document.getElementById(
+            "feedback"
+        ).textContent =
+            "Not quite. The correct answer is highlighted.";
+
+    }
+
+
+    document.getElementById(
+        "nextButton"
+    ).style.display =
+        "inline-block";
+
+}
+
+
+/* ================================
+   NEXT
+================================ */
+
+function nextScene() {
+
+    currentScene++;
+
+
+    if (
+        currentScene <
+        scenes.length
+    ) {
+
+        loadScene();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+}
+
+
+/* ================================
+   JOURNEY TRACKER
+================================ */
+
+function updateJourney() {
+
+    for (
+        let i = 0;
+        i < 5;
+        i++
+    ) {
+
+        const step =
+            document.getElementById(
+                "step" + i
+            );
+
+
+        step.classList.remove(
+            "active"
+        );
+
+
+        if (
+            i < currentScene
+        ) {
+
+            step.classList.add(
+                "done"
+            );
+
+        }
+
+        else {
+
+            step.classList.remove(
+                "done"
+            );
+
+        }
+
+    }
+
+
+    document.getElementById(
+        "step" + currentScene
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+/* ================================
+   LISTENING
+================================ */
+
+function playListening() {
+
+    const scene =
+        scenes[currentScene];
+
+
+    if (!scene.audio) {
+        return;
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            scene.audio
+        );
+
+
+    speech.lang =
+        "ja-JP";
+
+
+    speech.rate =
+        0.7;
+
+
+    const voices =
+        window.speechSynthesis.getVoices();
+
+
+    const japaneseVoice =
+        voices.find(
+            function(voice) {
+
+                return voice.lang
+                    .toLowerCase()
+                    .startsWith("ja");
+
+            }
+        );
+
+
+    if (japaneseVoice) {
+
+        speech.voice =
+            japaneseVoice;
+
+    }
+
+
+    window.speechSynthesis.speak(
+        speech
+    );
+
+}
+function getCorrectJapanese(sceneIndex) {
+
+    const words = [
+        "Konnichiwa",
+        "Onegaishimasu",
+        "Kore wa ikura desu ka?",
+        "右 (Migi)"
+    ];
+
+    return words[sceneIndex];
+}
+/* ================================
+   CORRECT ANSWER MEANING
+================================ */
+
+function getCorrectMeaning(sceneIndex) {
+
+    const meanings = [
+        "Hello / polite greeting",
+        "Please / polite request",
+        "How much is this?",
+        "Right"
+    ];
+
+    return meanings[sceneIndex];
+}
+
+
+/* ================================
+   SAVE MISTAKE TO PROFILE
+================================ */
+
+function saveMistake(
+    japaneseWord,
+    englishMeaning,
+    source
+) {
+
+    fetch("/save-mistake", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+            japanese_word: japaneseWord,
+
+            english_meaning: englishMeaning,
+
+            source: source
+
+        })
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (data.success) {
+
+            console.log(
+                "Mistake saved successfully."
+            );
+
+        }
+
+    })
+
+    .catch(error => {
+
+        console.log(
+            "Could not save mistake.",
+            error
+        );
+
+    });
+
+}
+
+/* ================================
+   RESULT
+================================ */
+function showResult() {
+
+    // Hide the checkpoint questions
+    document.getElementById(
+        "questionArea"
+    ).style.display = "none";
+
+
+    // Hide journey tracker
+    document.getElementById(
+        "journeyTracker"
+    ).style.display = "none";
+
+
+    // Hide heading
+    document.getElementById(
+        "heading"
+    ).style.display = "none";
+
+
+    // Show final result area
+    const result =
+        document.getElementById(
+            "resultArea"
+        );
+
+    result.style.display = "block";
+
+
+    // Show final score
+    document.getElementById(
+        "scoreText"
+    ).textContent =
+        score +
+        " / " +
+        scenes.length;
+
+
+    // STEP 1:
+    // Final message appears
+
+    setTimeout(
+        function() {
+
+            document.getElementById(
+                "finalMessage"
+            ).classList.add(
+                "show"
+            );
+
+        },
+        200
+    );
+
+
+    // STEP 2:
+    // Passport rises into the center
+
+    setTimeout(
+        function() {
+
+            document.getElementById(
+                "passportBook"
+            ).classList.add(
+                "show"
+            );
+
+        },
+        900
+    );
+fetch("/japan/final/complete", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        score: score
+    })
+})
+.then(response => response.json())
+.then(data => {
+
+    console.log(
+        "Final checkpoint saved:",
+        data
+    );
+
+})
+.catch(error => {
+
+    console.error(
+        "Could not save final checkpoint:",
+        error
+    );
+
+});
+
+    // STEP 3:
+    // Huge Japan stamp comes down
+
+    setTimeout(
+        function() {
+
+            const stamp =
+                document.getElementById(
+                    "finalStamp"
+                );
+
+            stamp.classList.add(
+                "slam"
+            );
+
+
+            // Stamp hits passport
+            setTimeout(
+                function() {
+
+                    playStampSound();
+
+
+                    const passport =
+                        document.getElementById(
+                            "passportBook"
+                        );
+
+                    passport.classList.add(
+                        "impact"
+                    );
+
+                },
+                330
+            );
+
+        },
+        2000
+    );
+
+
+    // STEP 4:
+    // Confetti + celebration + final result
+
+    setTimeout(
+        function() {
+
+            launchConfetti();
+
+            playCelebrationSound();
+
+
+            document.getElementById(
+                "finalDetails"
+            ).classList.add(
+                "show"
+            );
+
+        },
+        2900
+    );
+
+}
+/* ================================
+   PASSPORT STAMP SOUND
+================================ */
+
+function playStampSound() {
+
+    try {
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        const context =
+            new AudioContext();
+
+
+        // Deep stamp impact sound
+
+        const oscillator =
+            context.createOscillator();
+
+        const gain =
+            context.createGain();
+
+        oscillator.connect(gain);
+
+        gain.connect(
+            context.destination
+        );
+
+        oscillator.type =
+            "sine";
+
+        oscillator.frequency.setValueAtTime(
+            130,
+            context.currentTime
+        );
+
+        oscillator.frequency.exponentialRampToValueAtTime(
+            45,
+            context.currentTime + 0.18
+        );
+
+        gain.gain.setValueAtTime(
+            0.5,
+            context.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            context.currentTime + 0.28
+        );
+
+        oscillator.start();
+
+        oscillator.stop(
+            context.currentTime + 0.3
+        );
+
+
+        // Short stamp click
+
+        const click =
+            context.createOscillator();
+
+        const clickGain =
+            context.createGain();
+
+        click.connect(
+            clickGain
+        );
+
+        clickGain.connect(
+            context.destination
+        );
+
+        click.type =
+            "square";
+
+        click.frequency.value =
+            180;
+
+        clickGain.gain.setValueAtTime(
+            0.10,
+            context.currentTime
+        );
+
+        clickGain.gain.exponentialRampToValueAtTime(
+            0.001,
+            context.currentTime + 0.08
+        );
+
+        click.start();
+
+        click.stop(
+            context.currentTime + 0.09
+        );
+
+    }
+
+    catch(error) {
+
+        console.log(
+            "Stamp sound unavailable."
+        );
+
+    }
+
+}
+/* ================================
+   CELEBRATION SOUND
+================================ */
+
+function playCelebrationSound() {
+
+    try {
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+
+        const context =
+            new AudioContext();
+
+
+        const notes = [
+            523.25,
+            659.25,
+            783.99,
+            1046.50,
+            1318.51
+        ];
+
+
+        notes.forEach(
+            function(frequency, index) {
+
+                const oscillator =
+                    context.createOscillator();
+
+
+                const gain =
+                    context.createGain();
+
+
+                oscillator.connect(
+                    gain
+                );
+
+
+                gain.connect(
+                    context.destination
+                );
+
+
+                oscillator.type =
+                    "sine";
+
+
+                oscillator.frequency.value =
+                    frequency;
+
+
+                const start =
+                    context.currentTime +
+                    (index * 0.12);
+
+
+                gain.gain.setValueAtTime(
+                    0.0001,
+                    start
+                );
+
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.18,
+                    start + 0.02
+                );
+
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.0001,
+                    start + 0.4
+                );
+
+
+                oscillator.start(
+                    start
+                );
+
+
+                oscillator.stop(
+                    start + 0.42
+                );
+
+            }
+        );
+
+    }
+
+    catch(error) {
+
+        console.log(
+            "Celebration sound unavailable."
+        );
+
+    }
+
+}
+
+
+/* ================================
+   CONFETTI
+================================ */
+
+function launchConfetti() {
+
+    const container =
+        document.getElementById(
+            "confetti-container"
+        );
+
+
+    const colors = [
+        "#ff4f9a",
+        "#925cff",
+        "#ffd166",
+        "#55d89b",
+        "#ffffff",
+        "#ff7b54"
+    ];
+
+
+    for (
+        let i = 0;
+        i < 180;
+        i++
+    ) {
+
+        const confetti =
+            document.createElement(
+                "div"
+            );
+
+
+        confetti.className =
+            "confetti";
+
+
+        confetti.style.left =
+            Math.random() *
+            100 +
+            "vw";
+
+
+        confetti.style.background =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+
+        confetti.style.animationDelay =
+            Math.random() *
+            1.5 +
+            "s";
+
+
+        confetti.style.opacity =
+            0.5 +
+            Math.random() *
+            0.5;
+
+
+        container.appendChild(
+            confetti
+        );
+
+
+        setTimeout(
+            function() {
+
+                confetti.remove();
+
+            },
+
+            5000
+        );
+
+    }
+
+}
+
+
+/* ================================
+   START
+================================ */
+
+loadScene();
+
+</script>
+
+
+</body>
+</html>

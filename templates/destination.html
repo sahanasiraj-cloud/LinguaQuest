@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Choose Destination | LinguaQuest</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+
+<body class="destination-c-body">
+
+
+    <!-- ==========================================
+         TOP BAR
+    =========================================== -->
+
+    <header class="destination-c-topbar">
+
+
+        <!-- BRAND -->
+
+        <div class="destination-c-brand">
+
+            <div class="destination-c-logo">
+                ◉
+            </div>
+
+            <div>
+
+                <strong>
+                    LINGUAQUEST
+                </strong>
+
+                <small>
+                    Learn. Speak. Explore.
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROGRESS -->
+
+        <div class="destination-c-progress">
+
+
+            <div class="destination-c-step complete">
+
+                <span>✓</span>
+
+                <small>
+                    Account
+                </small>
+
+            </div>
+
+
+            <div class="destination-c-line complete"></div>
+
+
+            <div class="destination-c-step complete">
+
+                <span>✓</span>
+
+                <small>
+                    Avatar
+                </small>
+
+            </div>
+
+
+            <div class="destination-c-line complete"></div>
+
+
+            <div class="destination-c-step complete">
+
+                <span>✓</span>
+
+                <small>
+                    Journey
+                </small>
+
+            </div>
+
+
+            <div class="destination-c-line active"></div>
+
+
+            <div class="destination-c-step current">
+
+                <span>4</span>
+
+                <small>
+                    Destination
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- PASSPORT -->
+
+        <div class="destination-c-passport">
+
+            <span>
+                🛂
+            </span>
+
+            <div>
+
+                <small>
+                    PASSPORT ID
+                </small>
+
+                <strong>
+                    {{ passport_id }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- ==========================================
+         MAIN PAGE
+    =========================================== -->
+
+    <main class="destination-c-main">
+
+
+        <!-- ======================================
+             LEFT SIDE
+        ======================================= -->
+
+        <section class="destination-c-left">
+
+
+            <!-- HEADING -->
+
+            <div class="destination-c-heading">
+
+                <p>
+                    ✦ THE WORLD IS WAITING
+                </p>
+
+                <h1>
+                    Where will your journey begin?
+                </h1>
+
+                <span>
+
+                    Rotate the world, discover new cultures,
+                    and choose your first language adventure.
+
+                </span>
+
+
+                <div class="destination-c-ready">
+
+                    🧭
+
+                    {{ name }}, your explorer is ready.
+
+                    <strong>
+                        Choose a destination.
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 HOLOGRAPHIC GLOBE AREA
+            =================================== -->
+
+            <div class="destination-c-globe-frame">
+
+
+                <!-- DECORATIVE HOLOGRAM RINGS -->
+
+                <div class="destination-c-orbit orbit-one">
+                </div>
+
+                <div class="destination-c-orbit orbit-two">
+                </div>
+
+                <div class="destination-c-orbit orbit-three">
+                </div>
+
+
+
+                <!-- ACTUAL 3D GLOBE -->
+
+                <div
+                    id="linguaquest-globe"
+                    class="destination-c-globe"
+                >
+                </div>
+
+
+
+                <!-- HOLOGRAPHIC LABEL -->
+
+                <div class="destination-c-globe-label">
+
+                    LIVE WORLD MAP
+
+                    <span>
+                        ● ONLINE
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 CONTROLS
+            =================================== -->
+
+            <div class="destination-c-controls">
+
+
+                <div>
+
+                    <span>
+                        🖱️
+                    </span>
+
+                    <p>
+
+                        <strong>
+                            DRAG
+                        </strong>
+
+                        <small>
+                            Rotate globe
+                        </small>
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <p>
+
+                        <strong>
+                            SCROLL
+                        </strong>
+
+                        <small>
+                            Zoom world
+                        </small>
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        📍
+                    </span>
+
+                    <p>
+
+                        <strong>
+                            SELECT
+                        </strong>
+
+                        <small>
+                            Click a glowing pin
+                        </small>
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ======================================
+             RIGHT SIDE
+        ======================================= -->
+
+        <aside class="destination-c-panel">
+
+
+            <!-- PANEL HEADER -->
+
+            <div class="destination-c-panel-header">
+
+                <div>
+
+                    <small>
+                        DESTINATION DATABASE
+                    </small>
+
+                    <strong>
+                        DESTINATION PREVIEW
+                    </strong>
+
+                </div>
+
+
+                <span class="destination-c-panel-status">
+
+                    READY
+
+                </span>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 DESTINATION PHOTO
+            =================================== -->
+
+            <div class="destination-c-photo-box">
+
+
+                <!-- DEFAULT PLACEHOLDER -->
+
+                <div
+                    class="destination-c-photo-placeholder"
+                    id="destination-photo-placeholder"
+                >
+
+                    <span>
+                        🌐
+                    </span>
+
+                    <p>
+                        Select a destination
+                    </p>
+
+                </div>
+
+
+
+                <!-- JAPAN IMAGE -->
+
+                <img
+                    src="{{ url_for('static', filename='images/destinations/japan.png') }}"
+                    id="destination-country-image"
+                    class="destination-c-country-image"
+                    alt="Japan destination"
+                >
+
+
+
+                <!-- PHOTO SCAN EFFECT -->
+
+                <div class="destination-c-photo-scan">
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 COUNTRY NAME
+            =================================== -->
+
+            <div class="destination-c-country-title">
+
+
+                <div>
+
+                    <span
+                        id="destination-flag"
+                        class="destination-c-country-flag"
+                    >
+                        🌍
+                    </span>
+
+
+                    <div>
+
+                        <h2 id="destination-country-name">
+
+                            Select Destination
+
+                        </h2>
+
+
+                        <p id="destination-native-name">
+
+                            Choose a glowing point
+                            on the world map.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    id="destination-country-code"
+                    class="destination-c-country-code"
+                >
+
+                    ---
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 STATS
+            =================================== -->
+
+            <div class="destination-c-stats">
+
+
+                <!-- LANGUAGE -->
+
+                <div class="destination-c-stat">
+
+                    <small>
+                        LANGUAGE
+                    </small>
+
+                    <strong
+                        id="destination-language"
+                    >
+                        —
+                    </strong>
+
+                    <span
+                        id="destination-language-native"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+
+                <!-- DIFFICULTY -->
+
+                <div class="destination-c-stat">
+
+                    <small>
+                        DIFFICULTY
+                    </small>
+
+                    <strong
+                        id="destination-difficulty"
+                    >
+                        —
+                    </strong>
+
+                    <span
+                        id="destination-stars"
+                    >
+                        ☆☆☆☆☆
+                    </span>
+
+                </div>
+
+
+
+                <!-- SPEAKERS -->
+
+                <div class="destination-c-stat">
+
+                    <small>
+                        SPEAKERS
+                    </small>
+
+                    <strong
+                        id="destination-speakers"
+                    >
+                        —
+                    </strong>
+
+                    <span>
+                        Native + second language
+                    </span>
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                <div class="destination-c-stat">
+
+                    <small>
+                        PASSPORT STATUS
+                    </small>
+
+                    <strong
+                        id="destination-status"
+                    >
+                        Unexplored
+                    </strong>
+
+                    <span>
+                        No stamp yet
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 CULTURE
+            =================================== -->
+
+            <div class="destination-c-info-section">
+
+                <small>
+                    CULTURE SNAPSHOT
+                </small>
+
+                <p id="destination-culture">
+
+                    Select a destination to discover
+                    its culture, people, traditions,
+                    places and daily life.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 WHY LEARN
+            =================================== -->
+
+            <div class="destination-c-info-section">
+
+                <small
+                    id="destination-why-title"
+                >
+                    WHY LEARN THIS LANGUAGE?
+                </small>
+
+                <p id="destination-why">
+
+                    Every language opens
+                    a different world.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 LEARNING GOAL
+            =================================== -->
+
+            <div class="destination-c-learning-goal">
+
+                <small>
+                    YOUR LEARNING GOAL
+                </small>
+
+
+                <div class="destination-c-learning-grid">
+
+
+                    <span>
+                        🧠
+                        <b>
+                            Vocabulary
+                        </b>
+                    </span>
+
+
+                    <span>
+                        ✍️
+                        <b>
+                            Sentences
+                        </b>
+                    </span>
+
+
+                    <span>
+                        🎧
+                        <b>
+                            Listening
+                        </b>
+                    </span>
+
+
+                    <span>
+                        🎙️
+                        <b>
+                            Speaking
+                        </b>
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 ADVENTURE ROUTE
+            =================================== -->
+
+            <div class="destination-c-route-box">
+
+                <small>
+                    YOUR ADVENTURE
+                </small>
+
+
+                <div class="destination-c-route">
+
+
+                    <div>
+
+                        <span>
+                            ✈️
+                        </span>
+
+                        <small>
+                            ARRIVE
+                        </small>
+
+                    </div>
+
+
+                    <b>
+                        →
+                    </b>
+
+
+                    <div>
+
+                        <span>
+                            🚆
+                        </span>
+
+                        <small>
+                            TRAVEL
+                        </small>
+
+                    </div>
+
+
+                    <b>
+                        →
+                    </b>
+
+
+                    <div>
+
+                        <span>
+                            💬
+                        </span>
+
+                        <small>
+                            SPEAK
+                        </small>
+
+                    </div>
+
+
+                    <b>
+                        →
+                    </b>
+
+
+                    <div>
+
+                        <span>
+                            ⚔️
+                        </span>
+
+                        <small>
+                            BATTLE
+                        </small>
+
+                    </div>
+
+
+                    <b>
+                        →
+                    </b>
+
+
+                    <div>
+
+                        <span>
+                            🛂
+                        </span>
+
+                        <small>
+                            STAMP
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 BEGIN BUTTON
+            =================================== -->
+
+            <button
+                type="button"
+                id="begin-destination-button"
+                class="
+                    destination-c-begin
+                    destination-c-begin-locked
+                "
+                disabled
+            >
+
+                <span id="destination-button-text">
+
+                    SELECT A DESTINATION
+
+                </span>
+
+
+                <span id="destination-button-icon">
+
+                    🔒
+
+                </span>
+
+
+            </button>
+
+
+        </aside>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         LEGEND
+    =========================================== -->
+
+    <div class="destination-c-legend">
+
+
+        <span>
+
+            <i class="destination-c-dot easy">
+            </i>
+
+            Easier
+
+        </span>
+
+
+        <span>
+
+            <i class="destination-c-dot medium">
+            </i>
+
+            Medium
+
+        </span>
+
+
+        <span>
+
+            <i class="destination-c-dot hard">
+            </i>
+
+            Harder
+
+        </span>
+
+
+        <span>
+
+            <i class="destination-c-dot unexplored">
+            </i>
+
+            Unexplored
+
+        </span>
+
+
+        <span>
+
+            <i class="destination-c-dot completed">
+            </i>
+
+            Passport Stamped
+
+        </span>
+
+
+    </div>
+
+
+
+    <!-- ==========================================
+         SOUND BUTTON
+    =========================================== -->
+
+    <button
+        type="button"
+        id="destination-sound-button"
+        class="destination-c-sound"
+        title="Ambient Sound"
+    >
+
+        🔊
+
+    </button>
+
+
+
+    <!-- ==========================================
+         GLOBE LIBRARY
+    =========================================== -->
+
+    <script
+        src="https://unpkg.com/globe.gl"
+    >
+    </script>
+
+
+
+    <!-- ==========================================
+         DESTINATION JAVASCRIPT
+    =========================================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/destination.js') }}"
+    >
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+
+    message = ""
+
+    if session.get("role") == "admin":
+        return redirect(url_for("admin_dashboard"))
+
+    if request.method == "POST":
+
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        connection = get_db_connection()
+
+        try:
+            # Ensure the role column exists
+            columns = connection.execute(
+                "PRAGMA table_info(users)"
+            ).fetchall()
+
+            column_names = [column["name"] for column in columns]
+
+            if "role" not in column_names:
+                connection.execute("""
+                    ALTER TABLE users
+                    ADD COLUMN role TEXT NOT NULL DEFAULT 'learner'
+                """)
+
+            # Create or repair the demo administrator account
+            if (
+                email == "sahana@gmail.com"
+                and password == "Admin@123"
+            ):
+                existing = connection.execute(
+                    "SELECT user_id FROM users WHERE email = ?",
+                    (email,)
+                ).fetchone()
+
+                hashed_password = generate_password_hash(password)
+
+                if existing:
+                    connection.execute("""
+                        UPDATE users
+                        SET role = 'admin',
+                            password = ?,
+                            name = 'Sahana'
+                        WHERE email = ?
+                    """, (hashed_password, email))
+
+                else:
+                    connection.execute("""
+                        INSERT INTO users
+                            (name, email, password, role)
+                        VALUES (?, ?, ?, 'admin')
+                    """, (
+                        "Sahana",
+                        email,
+                        hashed_password
+                    ))
+
+                connection.commit()
+
+            # Verify administrator credentials
+            user = connection.execute("""
+                SELECT *
+                FROM users
+                WHERE email = ?
+                AND role = 'admin'
+            """, (email,)).fetchone()
+
+            if user and check_password_hash(
+                user["password"], password
+            ):
+                session.clear()
+                session["user_id"] = user["user_id"]
+                session["name"] = user["name"]
+                session["role"] = "admin"
+
+                return redirect(url_for("admin_dashboard"))
+
+            message = "Invalid administrator email or password."
+
+        finally:
+            connection.close()
+
+    return render_template("admin_login.html", message=message)

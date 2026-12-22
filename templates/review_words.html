@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Review Words | LinguaQuest</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #49345b,
+                    #171329 50%,
+                    #090817
+                );
+
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            min-height: 70px;
+
+            padding:
+                0 6%;
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            background:
+                rgba(8,8,24,0.94);
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        .logo {
+
+            font-size: 24px;
+
+            font-weight: 900;
+
+        }
+
+
+        .logo span {
+
+            color: #ff8dce;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items:
+                center;
+
+            gap: 25px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #bbb8c9;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: #ff9fd4;
+
+        }
+
+
+        .logout {
+
+            padding:
+                9px 17px;
+
+            border-radius:
+                20px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+        }
+
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+
+            width: 90%;
+
+            max-width: 950px;
+
+            margin: auto;
+
+            padding:
+                50px 0
+                90px;
+
+        }
+
+
+        .page-label {
+
+            color: #f3a2d1;
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        h1 {
+
+            font-size: 38px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .intro {
+
+            max-width: 650px;
+
+            color: #aaa7b9;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        /* =========================
+           SUMMARY
+        ========================= */
+
+        .summary {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap: 20px;
+
+            padding: 22px;
+
+            margin-bottom: 25px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        .summary-number {
+
+            font-size: 30px;
+
+            font-weight: 900;
+
+            color: #ff9dd4;
+
+        }
+
+
+        .summary-text {
+
+            color: #aaa7b9;
+
+            font-size: 11px;
+
+            margin-top: 3px;
+
+        }
+
+
+        .profile-button {
+
+            display: inline-block;
+
+            padding:
+                11px 20px;
+
+            border-radius: 24px;
+
+            background: white;
+
+            color: #32162c;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+        }
+
+
+        /* =========================
+           WORD CARD
+        ========================= */
+
+        .word-list {
+
+            display: grid;
+
+            gap: 17px;
+
+        }
+
+
+        .word-card {
+
+            padding: 24px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(20,19,45,0.95);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.09);
+
+            transition: 0.2s;
+
+        }
+
+
+        .word-card:hover {
+
+            transform:
+                translateY(-2px);
+
+            border-color:
+                rgba(255,157,212,0.35);
+
+        }
+
+
+        .word-top {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                flex-start;
+
+            gap: 20px;
+
+        }
+
+
+        .japanese-word {
+
+            color: #ffadd9;
+
+            font-size: 26px;
+
+            font-weight: 900;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .meaning {
+
+            font-size: 14px;
+
+            color: #e0dce6;
+
+        }
+
+
+        .source {
+
+            margin-top: 10px;
+
+            color: #888496;
+
+            font-size: 10px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 20px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .listen-button {
+
+            padding:
+                10px 17px;
+
+            border-radius: 22px;
+
+            border:
+                1px solid
+                rgba(255,141,206,0.3);
+
+            background:
+                rgba(255,141,206,0.10);
+
+            color: #ffb4dc;
+
+            font-weight: 800;
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+        }
+
+
+        .listen-button:hover {
+
+            background:
+                rgba(255,141,206,0.18);
+
+        }
+
+
+        .review-form {
+
+            display: inline-block;
+
+        }
+
+
+        .review-button {
+
+            padding:
+                10px 17px;
+
+            border: none;
+
+            border-radius: 22px;
+
+            background:
+                rgba(90,210,145,0.15);
+
+            border:
+                1px solid
+                rgba(90,210,145,0.30);
+
+            color: #79e3ac;
+
+            font-weight: 800;
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+        }
+
+
+        .review-button:hover {
+
+            background:
+                rgba(90,210,145,0.23);
+
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+
+            text-align: center;
+
+            padding:
+                65px 30px;
+
+            border-radius: 24px;
+
+            background:
+                rgba(20,19,45,0.95);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        .empty-icon {
+
+            font-size: 55px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .empty h2 {
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .empty p {
+
+            color: #aaa7b9;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        /* =========================
+           REVIEWED
+        ========================= */
+
+        .reviewed-section {
+
+            margin-top: 40px;
+
+        }
+
+
+        .reviewed-title {
+
+            font-size: 18px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .reviewed-card {
+
+            opacity: 0.55;
+
+        }
+
+
+        .reviewed-badge {
+
+            color: #75dda8;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 650px) {
+
+            .nav-links a:not(.logout) {
+                display: none;
+            }
+
+
+            h1 {
+                font-size: 31px;
+            }
+
+
+            .summary {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+
+            .word-top {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        Lingua<span>Quest</span>
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/japan/roadmap">
+            Journey
+        </a>
+
+        <a href="/dashboard">
+            My Profile
+        </a>
+
+        <a href="/review-words">
+            Review Words
+        </a>
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<main class="page">
+
+
+    <div class="page-label">
+        PERSONAL REVIEW
+    </div>
+
+
+    <h1>
+        Words to Review 📖
+    </h1>
+
+
+    <p class="intro">
+
+        These are words and phrases you found
+        difficult during your Japanese journey.
+
+        Listen again, review the meaning,
+        and mark them as reviewed when
+        you feel confident.
+
+    </p>
+
+
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+        <div>
+
+            <div class="summary-number">
+                {{ mistakes|length }}
+            </div>
+
+            <div class="summary-text">
+                WORDS WAITING FOR REVIEW
+            </div>
+
+        </div>
+
+
+        <a
+            href="/dashboard"
+            class="profile-button"
+        >
+            ← BACK TO PROFILE
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================
+         ACTIVE MISTAKES
+    ========================= -->
+
+
+    {% if mistakes %}
+
+
+        <div class="word-list">
+
+
+            {% for word in mistakes %}
+
+
+                <div class="word-card">
+
+
+                    <div class="word-top">
+
+
+                        <div>
+
+                            <div class="japanese-word">
+                                {{ word["japanese_word"] }}
+                            </div>
+
+
+                            <div class="meaning">
+                                {{ word["english_meaning"] }}
+                            </div>
+
+
+                            <div class="source">
+
+                                MISSED IN •
+
+                                {{ word["source"] or "JAPAN JOURNEY" }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+                            ❌
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="actions">
+
+
+                        <!-- PRONUNCIATION -->
+
+                        <button
+                            type="button"
+                            class="listen-button"
+                            onclick='speakJapanese({{ word["japanese_word"]|tojson }})'
+                        >
+                            🔊 LISTEN
+                        </button>
+
+
+
+                        <!-- MARK REVIEWED -->
+
+                        <form
+                            method="POST"
+                            action="/review-words/{{ word['mistake_id'] }}/complete"
+                            class="review-form"
+                        >
+
+                            <button
+                                type="submit"
+                                class="review-button"
+                            >
+                                ✓ MARK REVIEWED
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <div class="empty">
+
+
+            <div class="empty-icon">
+                🌸
+            </div>
+
+
+            <h2>
+                Nothing to review!
+            </h2>
+
+
+            <p>
+
+                Words you answer incorrectly
+                during your journey will appear here.
+
+                <br>
+
+                Keep learning and come back whenever
+                you want some extra practice.
+
+            </p>
+
+
+            <a
+                href="/japan/roadmap"
+                class="profile-button"
+            >
+                CONTINUE JOURNEY →
+            </a>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         REVIEWED WORDS
+    ========================= -->
+
+
+    {% if reviewed_words %}
+
+
+        <section class="reviewed-section">
+
+
+            <h2 class="reviewed-title">
+                ✓ Reviewed Words
+            </h2>
+
+
+            <div class="word-list">
+
+
+                {% for word in reviewed_words %}
+
+
+                    <div class="word-card reviewed-card">
+
+
+                        <div class="word-top">
+
+
+                            <div>
+
+                                <div class="japanese-word">
+                                    {{ word["japanese_word"] }}
+                                </div>
+
+
+                                <div class="meaning">
+                                    {{ word["english_meaning"] }}
+                                </div>
+
+
+                                <div class="source">
+
+                                    {{ word["source"] or "JAPAN JOURNEY" }}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="reviewed-badge">
+                                ✓ REVIEWED
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="actions">
+
+                            <button
+                                type="button"
+                                class="listen-button"
+                                onclick='speakJapanese({{ word["japanese_word"]|tojson }})'
+                            >
+                                🔊 LISTEN AGAIN
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </section>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<script>
+
+
+/* ==========================================
+   JAPANESE PRONUNCIATION
+========================================== */
+
+function speakJapanese(text) {
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+
+        alert(
+            "Pronunciation is not supported in this browser."
+        );
+
+        return;
+
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+
+    speech.lang =
+        "ja-JP";
+
+
+    speech.rate =
+        0.75;
+
+
+    const voices =
+        window.speechSynthesis.getVoices();
+
+
+    const japaneseVoice =
+        voices.find(
+            function(voice) {
+
+                return voice.lang
+                    .toLowerCase()
+                    .startsWith("ja");
+
+            }
+        );
+
+
+    if (japaneseVoice) {
+
+        speech.voice =
+            japaneseVoice;
+
+    }
+
+
+    window.speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

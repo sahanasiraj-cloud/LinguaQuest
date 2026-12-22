@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Passport | LinguaQuest</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body class="passport-signup-body">
+
+
+    <!-- =========================================
+         SOUND BUTTON
+    ========================================== -->
+
+    <button
+        type="button"
+        id="sound-toggle"
+        class="sound-toggle"
+        title="Turn signup sounds on or off"
+        aria-label="Toggle sound"
+    >
+        🔊
+    </button>
+
+
+
+    <!-- =========================================
+         FLOATING TRAVEL ROUTE
+    ========================================== -->
+
+    <div class="travel-background">
+
+        <span class="travel-icon travel-plane">
+            ✈️
+        </span>
+
+        <span class="travel-dots">
+            · · · · · · · ·
+        </span>
+
+        <span class="travel-icon travel-world">
+            🌍
+        </span>
+
+    </div>
+
+
+
+    <!-- =========================================
+         MAIN SIGNUP PAGE
+    ========================================== -->
+
+    <div class="passport-signup-page">
+
+
+
+        <!-- =====================================
+             LEFT SIDE
+        ====================================== -->
+
+        <section class="passport-story-panel">
+
+
+            <p class="tiny-label">
+                ✦ NEW EXPLORER REGISTRATION
+            </p>
+
+
+            <h1>
+
+                Your first journey
+
+                <span>
+                    starts with a passport.
+                </span>
+
+            </h1>
+
+
+            <p class="passport-story-text">
+
+                Create your explorer identity before
+                entering the world of LinguaQuest.
+
+                Your passport will travel with you
+                across every country, language,
+                mission, battle, real-life challenge
+                and adventure.
+
+            </p>
+
+
+
+            <!-- =================================
+                 ONBOARDING PROGRESS
+            ================================== -->
+
+            <div class="journey-progress-box">
+
+
+                <!-- STEP 1 -->
+
+                <div
+                    class="journey-progress-step active-step"
+                >
+
+                    <span>
+                        1
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Create Account
+                        </strong>
+
+                        <small>
+                            Build your explorer identity
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-line"></div>
+
+
+
+                <!-- STEP 2 -->
+
+                <div
+                    class="journey-progress-step locked-step"
+                >
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Choose Avatar
+                        </strong>
+
+                        <small>
+                            Unlocks after passport creation
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-line"></div>
+
+
+
+                <!-- STEP 3 -->
+
+                <div
+                    class="journey-progress-step locked-step"
+                >
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Choose Destination
+                        </strong>
+
+                        <small>
+                            Your first adventure awaits
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <p class="passport-hint">
+
+                🧭 Every great journey begins
+                with one explorer.
+
+            </p>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             RIGHT SIDE PASSPORT
+        ====================================== -->
+
+        <section class="passport-card-area">
+
+
+            <div
+                id="passport-card"
+                class="passport-card"
+            >
+
+
+
+                <!-- =================================
+                     APPROVED STAMP
+                ================================== -->
+
+                <div
+                    id="approved-stamp"
+                    class="approved-stamp"
+                >
+
+                    APPROVED
+
+                    <small>
+                        LINGUAQUEST
+                    </small>
+
+                </div>
+
+
+
+                <!-- =================================
+                     PASSPORT HEADER
+                ================================== -->
+
+                <div class="passport-card-top">
+
+
+                    <div>
+
+                        <p class="passport-country-name">
+                            LINGUAQUEST
+                        </p>
+
+
+                        <h2>
+                            POLYGLOT PASSPORT
+                        </h2>
+
+
+                        <p class="passport-application">
+                            Explorer Application
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="passport-globe">
+                        🌍
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="passport-divider"></div>
+
+
+
+                <!-- =================================
+                     LIVE EXPLORER PREVIEW
+                ================================== -->
+
+                <div class="explorer-preview">
+
+
+                    <div class="explorer-photo-placeholder">
+                        👤
+                    </div>
+
+
+                    <div class="explorer-preview-text">
+
+
+                        <small>
+                            EXPLORER NAME
+                        </small>
+
+
+                        <strong id="preview-name">
+                            Future Explorer
+                        </strong>
+
+
+
+                        <small>
+                            PASSPORT ID
+                        </small>
+
+
+                        <div class="passport-id-row">
+
+
+                            <strong
+                                id="passport-id"
+                                title="Your real Passport ID will be created when your account is registered."
+                            >
+                                LQ-PENDING
+                            </strong>
+
+
+                            <span
+                                class="passport-info"
+                                title="Your unique LinguaQuest explorer identity"
+                            >
+                                ⓘ
+                            </span>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================
+                     FIRST DESTINATION TEASER
+                ================================== -->
+
+                <div class="first-stamp-slot">
+
+
+                    <span>
+                        🛂
+                    </span>
+
+
+                    <div>
+
+                        <small>
+                            FIRST DESTINATION
+                        </small>
+
+                        <strong>
+                            🔒 LOCKED
+                        </strong>
+
+                    </div>
+
+
+                    <p>
+                        Create your passport to begin.
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- =================================
+                     FLASK ERROR MESSAGE
+                ================================== -->
+
+                {% if message %}
+
+                    <div class="error-message">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endif %}
+
+
+
+                <!-- =================================
+                     SIGNUP FORM
+                ================================== -->
+
+                <form
+                    method="POST"
+                    id="signup-form"
+                >
+
+
+
+                    <!-- =============================
+                         EXPLORER NAME
+                    ============================== -->
+
+                    <label for="explorer-name">
+
+                        Explorer Name
+
+                    </label>
+
+
+                    <div class="field-wrapper">
+
+
+                        <input
+                            type="text"
+                            name="name"
+                            id="explorer-name"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                            required
+                        >
+
+
+                        <span
+                            id="name-check"
+                            class="field-check"
+                        >
+                        </span>
+
+
+                    </div>
+
+
+                    <p
+                        id="name-feedback"
+                        class="field-feedback"
+                    >
+
+                        Enter 2–30 letters.
+
+                    </p>
+
+
+
+                    <!-- =============================
+                         EMAIL
+                    ============================== -->
+
+                    <label for="email">
+
+                        Email
+
+                    </label>
+
+
+                    <div class="field-wrapper">
+
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            placeholder="explorer@email.com"
+                            autocomplete="email"
+                            required
+                        >
+
+
+                        <span
+                            id="email-check"
+                            class="field-check"
+                        >
+                        </span>
+
+
+                    </div>
+
+
+                    <p
+                        id="email-feedback"
+                        class="field-feedback"
+                    >
+
+                        Enter a valid email address.
+
+                    </p>
+
+
+
+                    <!-- =============================
+                         PASSWORD
+                    ============================== -->
+
+                    <label for="password">
+
+                        Password
+
+                    </label>
+
+
+                    <div class="password-input-wrapper">
+
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+
+
+                        <!-- HIDDEN PASSWORD = EYE WITH SLASH -->
+
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="password-eye"
+                            aria-label="Show password"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+
+                                <path
+                                    d="M3 3l18 18">
+                                </path>
+
+
+                                <path
+                                    d="M10.6 10.6a2 2 0 0 0 2.8 2.8">
+                                </path>
+
+
+                                <path
+                                    d="
+                                    M9.9 4.2
+                                    A10.8 10.8 0 0 1 12 4
+                                    c6.5 0 10 8 10 8
+                                    a17.6 17.6 0 0 1-2.1 3.2
+                                    ">
+                                </path>
+
+
+                                <path
+                                    d="
+                                    M6.6 6.6
+                                    C3.6 8.5 2 12 2 12
+                                    s3.5 8 10 8
+                                    c1.8 0 3.3-.6 4.6-1.4
+                                    ">
+                                </path>
+
+
+                            </svg>
+
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- =============================
+                         PASSWORD STRENGTH
+                    ============================== -->
+
+                    <div class="password-strength-box">
+
+
+                        <div class="password-strength-top">
+
+
+                            <span>
+                                Password Strength
+                            </span>
+
+
+                            <strong id="strength-text">
+                                Not Started
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <div class="password-strength-track">
+
+
+                            <div
+                                id="password-strength-bar"
+                                class="password-strength-bar"
+                            >
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =============================
+                         PASSWORD REQUIREMENTS
+                    ============================== -->
+
+                    <div class="password-rules">
+
+
+                        <p>
+                            Your password must contain:
+                        </p>
+
+
+                        <span
+                            id="length-rule"
+                            class="password-rule"
+                        >
+                            ● 8 or more characters
+                        </span>
+
+
+                        <span
+                            id="uppercase-rule"
+                            class="password-rule"
+                        >
+                            ● Uppercase letter
+                        </span>
+
+
+                        <span
+                            id="lowercase-rule"
+                            class="password-rule"
+                        >
+                            ● Lowercase letter
+                        </span>
+
+
+                        <span
+                            id="number-rule"
+                            class="password-rule"
+                        >
+                            ● Number
+                        </span>
+
+
+                        <span
+                            id="special-rule"
+                            class="password-rule"
+                        >
+                            ● Special character
+                            (! @ # $ % ^ & *)
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- =============================
+                         CONFIRM PASSWORD
+                    ============================== -->
+
+                    <label for="confirm-password">
+
+                        Confirm Password
+
+                    </label>
+
+
+                    <div class="password-input-wrapper">
+
+
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            id="confirm-password"
+                            placeholder="Enter password again"
+                            autocomplete="new-password"
+                            required
+                        >
+
+
+
+                        <!-- HIDDEN = EYE WITH SLASH -->
+
+                        <button
+                            type="button"
+                            id="toggle-confirm-password"
+                            class="password-eye"
+                            aria-label="Show confirm password"
+                        >
+
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+
+
+                                <path
+                                    d="M3 3l18 18">
+                                </path>
+
+
+                                <path
+                                    d="M10.6 10.6a2 2 0 0 0 2.8 2.8">
+                                </path>
+
+
+                                <path
+                                    d="
+                                    M9.9 4.2
+                                    A10.8 10.8 0 0 1 12 4
+                                    c6.5 0 10 8 10 8
+                                    a17.6 17.6 0 0 1-2.1 3.2
+                                    ">
+                                </path>
+
+
+                                <path
+                                    d="
+                                    M6.6 6.6
+                                    C3.6 8.5 2 12 2 12
+                                    s3.5 8 10 8
+                                    c1.8 0 3.3-.6 4.6-1.4
+                                    ">
+                                </path>
+
+
+                            </svg>
+
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- =============================
+                         PASSWORD MATCH STATUS
+                    ============================== -->
+
+                    <div
+                        id="password-match"
+                        class="password-match"
+                    >
+
+                        Waiting for confirmation...
+
+                    </div>
+
+
+
+                    <!-- =============================
+                         PASSPORT READY STATUS
+                    ============================== -->
+
+                    <div
+                        id="passport-ready-message"
+                        class="passport-ready-message"
+                    >
+
+                        🛂 Complete your explorer
+                        information to unlock your passport.
+
+                    </div>
+
+
+
+                    <!-- =============================
+                         CREATE PASSPORT BUTTON
+                    ============================== -->
+
+                    <button
+                        type="submit"
+                        id="create-passport-button"
+                        class="passport-create-button locked-button"
+                        disabled
+                    >
+
+
+                        <span id="button-text">
+
+                            PASSPORT LOCKED
+
+                        </span>
+
+
+                        <span id="button-arrow">
+
+                            🔒
+
+                        </span>
+
+
+                    </button>
+
+
+                </form>
+
+
+
+                <!-- =================================
+                     LOGIN LINK
+                ================================== -->
+
+                <p class="switch-page passport-login-link">
+
+
+                    Already have a passport?
+
+
+                    <a href="{{ url_for('login') }}">
+
+                        Enter LinguaQuest
+
+                    </a>
+
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         FLOATING BACKGROUND ICONS
+    ========================================== -->
+
+    <div
+        class="floating-stamp stamp-one mouse-float"
+        data-speed="8"
+    >
+        ✈️
+    </div>
+
+
+    <div
+        class="floating-stamp stamp-two mouse-float"
+        data-speed="5"
+    >
+        🧭
+    </div>
+
+
+    <div
+        class="floating-stamp stamp-three mouse-float"
+        data-speed="10"
+    >
+        🛂
+    </div>
+
+
+
+    <!-- =========================================
+         PASSPORT CREATED SUCCESS SCREEN
+    ========================================== -->
+
+    <div
+        id="passport-success-overlay"
+        class="passport-success-overlay"
+    >
+
+
+        <div class="passport-success-card">
+
+
+            <div class="success-check">
+                ✓
+            </div>
+
+
+            <p class="success-mini">
+                LINGUAQUEST
+            </p>
+
+
+            <h2>
+                Passport Created
+            </h2>
+
+
+            <p>
+                Explorer identity confirmed.
+            </p>
+
+
+
+            <div class="success-next">
+
+
+                Account
+
+                <strong>
+                    ✓
+                </strong>
+
+
+                <span>
+                    →
+                </span>
+
+
+                Avatar
+
+                <strong>
+                    UNLOCKED
+                </strong>
+
+
+            </div>
+
+
+
+            <p class="success-moving">
+
+                Preparing your next step...
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/signup.js') }}"
+    >
+    </script>
+
+
+</body>
+
+</html>

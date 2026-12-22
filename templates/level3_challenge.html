@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Level 3 Challenge | LinguaQuest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #44304f,
+                    #171329 55%,
+                    #090817
+                );
+        }
+
+        .navbar {
+            height: 70px;
+            padding: 0 6%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(8,8,24,0.9);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #ff8dce;
+        }
+
+        .passport {
+            color: #bbbccd;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .page {
+            width: 90%;
+            max-width: 800px;
+            margin: auto;
+            padding: 55px 0 80px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .tag {
+            color: #f29bce;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aaa7b9;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .progress-text {
+            color: #efa2ce;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 7px;
+            width: 100%;
+
+            background: rgba(255,255,255,0.08);
+
+            border-radius: 20px;
+            overflow: hidden;
+
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 20%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff91ce,
+                    #aa7cff
+                );
+
+            transition: width 0.4s ease;
+        }
+
+        .question-card {
+            padding: 35px;
+
+            border-radius: 24px;
+
+            background: rgba(20,19,45,0.94);
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .question-label {
+            color: #e99ac8;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        #questionText {
+            font-size: 23px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            width: 100%;
+            padding: 16px 18px;
+
+            text-align: left;
+
+            border-radius: 14px;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            background:
+                rgba(255,255,255,0.05);
+
+            color: #dedbe5;
+
+            font-size: 14px;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            transform: translateY(-2px);
+            border-color: #df88bd;
+        }
+
+        .correct {
+            border-color: #65daa0 !important;
+
+            background:
+                rgba(71,190,126,0.15) !important;
+        }
+
+        .wrong {
+            border-color: #ff718d !important;
+
+            background:
+                rgba(220,65,95,0.15) !important;
+        }
+
+        #nextButton {
+            display: none;
+
+            margin-top: 22px;
+            padding: 13px 27px;
+
+            border: none;
+            border-radius: 25px;
+
+            background: white;
+            color: #30172b;
+
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* RESULT */
+
+        #resultArea {
+            display: none;
+
+            text-align: center;
+
+            padding: 45px 30px;
+
+            border-radius: 25px;
+
+            background:
+                rgba(20,19,45,0.94);
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+        }
+
+        .result-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        #resultArea h2 {
+            font-size: 31px;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            color: #f5a9d4;
+            font-size: 22px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .result-message {
+            color: #aaa7b9;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .roadmap-button {
+            display: inline-block;
+
+            padding: 15px 30px;
+
+            border-radius: 30px;
+
+            background: white;
+            color: #30172b;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            text-decoration: none;
+        }
+
+        /* CONFETTI */
+
+        #confetti-container {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            pointer-events: none;
+
+            overflow: hidden;
+
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: absolute;
+
+            width: 10px;
+            height: 15px;
+
+            top: -20px;
+
+            animation:
+                fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+
+            0% {
+                transform:
+                    translateY(-20px)
+                    rotate(0deg);
+            }
+
+            100% {
+                transform:
+                    translateY(110vh)
+                    rotate(720deg);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            h1 {
+                font-size: 31px;
+            }
+
+            .question-card {
+                padding: 25px;
+            }
+
+            .passport {
+                display: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div id="confetti-container"></div>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        Lingua<span>Quest</span>
+    </div>
+
+    <div class="passport">
+        POLYGLOT PASSPORT • {{ passport_id }}
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+
+    <section class="heading">
+
+        <div class="tag">
+            LEVEL 03 • FINAL CHALLENGE
+        </div>
+
+        <h1>
+            Shopping Challenge 🛍️
+        </h1>
+
+        <p class="subtitle">
+            Complete the challenge to finish
+            Shopping & Numbers and unlock Level 4.
+        </p>
+
+    </section>
+
+
+    <!-- QUESTIONS -->
+
+    <div id="challengeArea">
+
+
+        <div
+            class="progress-text"
+            id="progressText"
+        >
+            QUESTION 1 / 5
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                id="progressFill"
+            ></div>
+
+        </div>
+
+
+        <section class="question-card">
+
+
+            <div class="question-label">
+                CHOOSE THE BEST ANSWER
+            </div>
+
+
+            <div id="questionText"></div>
+
+
+            <div
+                class="options"
+                id="options"
+            ></div>
+
+
+            <button
+                id="nextButton"
+                onclick="nextQuestion()"
+            >
+                NEXT →
+            </button>
+
+
+        </section>
+
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <section id="resultArea">
+
+
+        <div class="result-icon">
+            🎉
+        </div>
+
+
+        <h2>
+            Level 3 Complete!
+        </h2>
+
+
+        <div
+            class="score"
+            id="scoreText"
+        ></div>
+
+
+        <p class="result-message">
+
+            Amazing! You've completed
+            Shopping & Numbers.
+
+            <br><br>
+
+            Your next adventure is
+            <strong>Level 4 — Getting Around 🚆</strong>.
+
+        </p>
+
+
+        <a
+            href="/japan/roadmap"
+            class="roadmap-button"
+        >
+            CONTINUE JOURNEY →
+        </a>
+
+
+    </section>
+
+
+</main>
+
+
+<script>
+
+
+/* =========================================
+   QUESTIONS
+========================================= */
+
+const questions = [
+
+    {
+        question:
+            "You're holding a souvenir. How do you ask 'How much is this?'",
+
+        options: [
+            "Kore o kudasai",
+            "Kore wa ikura desu ka?",
+            "Takai desu",
+            "Arimasu ka?"
+        ],
+
+        correct: 1
+    },
+
+
+    {
+        question:
+            "What number does 'Juu' mean?",
+
+        options: [
+            "1",
+            "3",
+            "5",
+            "10"
+        ],
+
+        correct: 3
+    },
+
+
+    {
+        question:
+            "You have decided to buy an item. What should you say?",
+
+        options: [
+            "Kore o kudasai",
+            "Takai desu",
+            "Arimasu ka?",
+            "Iie"
+        ],
+
+        correct: 0
+    },
+
+
+    {
+        question:
+            "What does 'Takai desu' mean?",
+
+        options: [
+            "This, please.",
+            "It is expensive.",
+            "How much is this?",
+            "Thank you."
+        ],
+
+        correct: 1
+    },
+
+
+    {
+        question:
+            "You want to ask if an item is available. Which phrase is useful?",
+
+        options: [
+            "Arimasu ka?",
+            "Kore o kudasai",
+            "San",
+            "Takai desu"
+        ],
+
+        correct: 0
+    }
+
+];
+
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let answered = false;
+
+
+/* =========================================
+   LOAD QUESTION
+========================================= */
+
+function loadQuestion() {
+
+    answered = false;
+
+    const question =
+        questions[currentQuestion];
+
+
+    document.getElementById(
+        "progressText"
+    ).textContent =
+        "QUESTION " +
+        (currentQuestion + 1) +
+        " / " +
+        questions.length;
+
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+        (
+            ((currentQuestion + 1) /
+            questions.length) * 100
+        ) + "%";
+
+
+    document.getElementById(
+        "questionText"
+    ).textContent =
+        question.question;
+
+
+    const options =
+        document.getElementById(
+            "options"
+        );
+
+
+    options.innerHTML = "";
+
+
+    document.getElementById(
+        "nextButton"
+    ).style.display =
+        "none";
+
+
+    question.options.forEach(
+        function(option, index) {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+            button.className =
+                "option";
+
+            button.textContent =
+                option;
+
+            button.onclick =
+                function() {
+
+                    checkAnswer(
+                        index,
+                        button
+                    );
+
+                };
+
+            options.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   CHECK ANSWER
+========================================= */
+
+function checkAnswer(
+    selected,
+    selectedButton
+) {
+
+    if (answered) {
+        return;
+    }
+
+    answered = true;
+
+
+    const question =
+        questions[currentQuestion];
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".option"
+        );
+
+
+    buttons.forEach(
+        function(button) {
+
+            button.disabled = true;
+
+        }
+    );
+
+
+    if (
+        selected ===
+        question.correct
+    ) {
+
+        score++;
+
+        selectedButton.classList.add(
+            "correct"
+        );
+
+    }
+
+    else {
+
+        selectedButton.classList.add(
+            "wrong"
+        );
+
+
+        /* SAVE LEVEL 3 MISTAKE */
+
+        saveMistake(
+            question.options[
+                question.correct
+            ],
+            "Level 3 language item",
+            "Level 3"
+        );
+
+
+        buttons[
+            question.correct
+        ].classList.add(
+            "correct"
+        );
+
+    }
+
+
+    document.getElementById(
+        "nextButton"
+    ).style.display =
+        "inline-block";
+
+}
+
+
+/* =========================================
+   NEXT QUESTION
+========================================= */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (
+        currentQuestion <
+        questions.length
+    ) {
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+}
+
+
+/* =========================================
+   SAVE MISTAKE WORD
+========================================= */
+
+function saveMistake(
+    japaneseWord,
+    englishMeaning,
+    source
+) {
+
+    fetch(
+        "/save-mistake",
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                    "application/json"
+
+            },
+
+            body:
+                JSON.stringify({
+
+                    japanese_word:
+                        japaneseWord,
+
+                    english_meaning:
+                        englishMeaning,
+
+                    source:
+                        source
+
+                })
+
+        }
+    )
+
+    .then(
+        response =>
+            response.json()
+    )
+
+    .then(
+        data => {
+
+            if (data.success) {
+
+                console.log(
+                    "Mistake saved successfully."
+                );
+
+            }
+
+        }
+    )
+
+    .catch(
+        error => {
+
+            console.log(
+                "Could not save mistake.",
+                error
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   RESULT
+========================================= */
+
+function showResult() {
+
+    document.getElementById(
+        "challengeArea"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "resultArea"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "scoreText"
+    ).textContent =
+        "YOUR SCORE: " +
+        score +
+        " / " +
+        questions.length;
+
+
+    launchConfetti();
+
+    playCelebrationSound();
+
+    saveLevel3Progress();
+
+}
+
+
+/* =========================================
+   CELEBRATION SOUND
+========================================= */
+
+function playCelebrationSound() {
+
+    try {
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+
+        const audioContext =
+            new AudioContext();
+
+
+        const notes = [
+            523.25,
+            659.25,
+            783.99,
+            1046.50
+        ];
+
+
+        notes.forEach(
+            function(frequency, index) {
+
+                const oscillator =
+                    audioContext.createOscillator();
+
+
+                const gain =
+                    audioContext.createGain();
+
+
+                oscillator.connect(gain);
+
+                gain.connect(
+                    audioContext.destination
+                );
+
+
+                oscillator.type =
+                    "sine";
+
+
+                oscillator.frequency.value =
+                    frequency;
+
+
+                const start =
+                    audioContext.currentTime +
+                    (index * 0.13);
+
+
+                gain.gain.setValueAtTime(
+                    0.0001,
+                    start
+                );
+
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.18,
+                    start + 0.02
+                );
+
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.0001,
+                    start + 0.35
+                );
+
+
+                oscillator.start(
+                    start
+                );
+
+
+                oscillator.stop(
+                    start + 0.36
+                );
+
+            }
+        );
+
+    }
+
+    catch(error) {
+
+        console.log(
+            "Celebration sound unavailable."
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   SAVE LEVEL 3
+========================================= */
+
+function saveLevel3Progress() {
+
+    fetch(
+        "/japan/level/3/complete",
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                    "application/json"
+
+            },
+
+            body:
+                JSON.stringify({
+
+                    score: score
+
+                })
+
+        }
+    )
+
+    .then(
+        response =>
+            response.json()
+    )
+
+    .then(
+        data => {
+
+            console.log(
+                "Level 3 saved:",
+                data
+            );
+
+        }
+    )
+
+    .catch(
+        error => {
+
+            console.error(
+                "Progress save error:",
+                error
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+function launchConfetti() {
+
+    const container =
+        document.getElementById(
+            "confetti-container"
+        );
+
+
+    const colors = [
+
+        "#ff4f9a",
+        "#925cff",
+        "#ffd166",
+        "#55d89b",
+        "#ffffff",
+        "#ff7b54"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 120;
+        i++
+    ) {
+
+        const confetti =
+            document.createElement(
+                "div"
+            );
+
+
+        confetti.className =
+            "confetti";
+
+
+        confetti.style.left =
+            Math.random() *
+            100 +
+            "vw";
+
+
+        confetti.style.background =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+
+        confetti.style.animationDelay =
+            Math.random() *
+            1.2 +
+            "s";
+
+
+        confetti.style.opacity =
+            0.5 +
+            Math.random() *
+            0.5;
+
+
+        container.appendChild(
+            confetti
+        );
+
+
+        setTimeout(
+            function() {
+
+                confetti.remove();
+
+            },
+
+            4500
+        );
+
+    }
+
+}
+
+
+loadQuestion();
+
+
+</script>
+
+
+</body>
+</html>
