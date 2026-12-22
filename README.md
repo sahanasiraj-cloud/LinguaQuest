@@ -97,7 +97,8 @@ http://127.0.0.1:5000/
 ## Project Status
 
 LinguaQuest is an academic project currently developed as a working prototype. Further improvements and testing are in progress.
-<img width="928" height="492" alt="Screenshot 2026-12-22 131626" src="https://github.com/user-attachments/assets/4ae20743-0b4a-416f-9b46-f99bf318bcaf" />
+<img width="480" height="480" alt="Screenshot 2026-12-22 131113" src="https://github.com/user-attachments/assets/5bf8f1eb-9159-474a-b626-717fd9de2d90" />
+
 
 
 ## Developer
